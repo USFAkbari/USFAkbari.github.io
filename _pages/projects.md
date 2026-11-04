@@ -11,23 +11,19 @@ nav_order: 2
 .projects-container {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin: 1.5rem 0 3rem;
+  gap: 1rem;
+  margin: 2rem 0 4rem;
 }
 
 .project-card-item {
   background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.35rem 1.5rem;
-  transition: all 0.2s ease;
-  box-shadow: var(--shadow-sm);
+  padding: 2rem 2.25rem;
+  transition: background-color 0.2s ease;
 }
 
 .project-card-item:hover {
-  border-color: var(--primary-border);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  background: var(--tag-bg);
 }
 
 .project-card-header {
@@ -35,18 +31,18 @@ nav_order: 2
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.75rem;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .project-card-title {
-  font-size: 1.15rem;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   color: var(--text-main);
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  max-width: 28ch;
 }
 
 .project-card-title a {
@@ -57,16 +53,16 @@ nav_order: 2
 
 .project-card-title a:hover {
   color: var(--primary);
+  text-decoration: underline;
 }
 
 .project-badge {
-  font-size: 0.78rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  padding: 0.22rem 0.65rem;
-  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
   background: var(--primary-light);
   color: var(--primary-dark);
-  border: 1px solid var(--primary-border);
   white-space: nowrap;
 }
 
@@ -75,62 +71,73 @@ html[data-theme='dark'] .project-badge {
 }
 
 .project-card-body {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 0.85rem;
+  font-size: 1.0625rem;
+  color: var(--text-main);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
 }
 
 .project-card-body ul {
   padding-left: 1.2rem;
-  margin: 0.5rem 0 0;
+  margin: 0;
+  max-width: 72ch;
 }
 
 .project-card-body li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
 }
 
 .project-card-body strong {
-  color: var(--text-main);
+  font-weight: 700;
 }
 
 .project-tech-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .p-tag {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  padding: 0.2rem 0.55rem;
+  padding: 0.2rem 0.65rem;
   background: var(--tag-bg);
   color: var(--tag-text);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+}
+
+.project-card-item:hover .p-tag {
+  background: var(--bg);
 }
 
 .p-tag-accent {
   background: var(--primary-light);
   color: var(--primary-dark);
-  border-color: var(--primary-border);
+}
+
+.project-card-item:hover .p-tag-accent {
+  background: var(--primary-light);
 }
 
 html[data-theme='dark'] .p-tag-accent {
   color: var(--primary);
+}
+
+@media (max-width: 640px) {
+  .project-card-item {
+    padding: 1.5rem 1.25rem;
+  }
 }
 </style>
 
 <div class="projects-container">
 
   <!-- Project 1: Work-State -->
-  <article class="project-card-item">
+  <article class="project-card-item reveal">
     <div class="project-card-header">
-      <h3 class="project-card-title">
-        <i class="fa-solid fa-layer-group" style="color: var(--primary);"></i>
+      <h2 class="project-card-title">
         <a href="https://github.com/USFAkbari/Work-State" target="_blank" rel="noopener">Work-State Enterprise Engine</a>
-      </h3>
+      </h2>
       <span class="project-badge">Full-Stack & Systems</span>
     </div>
     <div class="project-card-body">
@@ -152,12 +159,11 @@ html[data-theme='dark'] .p-tag-accent {
   </article>
 
   <!-- Project 2: Planets Detection -->
-  <article class="project-card-item">
+  <article class="project-card-item reveal">
     <div class="project-card-header">
-      <h3 class="project-card-title">
-        <i class="fa-solid fa-satellite" style="color: var(--primary);"></i>
+      <h2 class="project-card-title">
         <a href="https://github.com/USFAkbari" target="_blank" rel="noopener">Automated Detection & Classification of Solar System Planets</a>
-      </h3>
+      </h2>
       <span class="project-badge">Applied AI & Computer Vision</span>
     </div>
     <div class="project-card-body">
@@ -178,12 +184,11 @@ html[data-theme='dark'] .p-tag-accent {
   </article>
 
   <!-- Project 3: Attendance Dashboard -->
-  <article class="project-card-item">
+  <article class="project-card-item reveal">
     <div class="project-card-header">
-      <h3 class="project-card-title">
-        <i class="fa-solid fa-fingerprint" style="color: var(--primary);"></i>
+      <h2 class="project-card-title">
         <a href="https://github.com/USFAkbari/Attendance_Ddashboard" target="_blank" rel="noopener">HR Biometric Attendance & Evaluation Pipeline</a>
-      </h3>
+      </h2>
       <span class="project-badge">Data Engineering & Automation</span>
     </div>
     <div class="project-card-body">
@@ -204,12 +209,11 @@ html[data-theme='dark'] .p-tag-accent {
   </article>
 
   <!-- Project 4: Enterprise DevOps & Cloud Infrastructure -->
-  <article class="project-card-item">
+  <article class="project-card-item reveal">
     <div class="project-card-header">
-      <h3 class="project-card-title">
-        <i class="fa-solid fa-server" style="color: var(--primary);"></i>
+      <h2 class="project-card-title">
         <a href="https://github.com/USFAkbari" target="_blank" rel="noopener">Enterprise DevOps & Cloud Infrastructure Operations</a>
-      </h3>
+      </h2>
       <span class="project-badge">Cloud-Native & Systems</span>
     </div>
     <div class="project-card-body">
@@ -230,12 +234,11 @@ html[data-theme='dark'] .p-tag-accent {
   </article>
 
   <!-- Project 5: LVM Disk Extender & DevOps Utilities -->
-  <article class="project-card-item">
+  <article class="project-card-item reveal">
     <div class="project-card-header">
-      <h3 class="project-card-title">
-        <i class="fa-solid fa-terminal" style="color: var(--primary);"></i>
+      <h2 class="project-card-title">
         <a href="https://github.com/USFAkbari/LVM_Disk_Extender" target="_blank" rel="noopener">LVM Disk Extender & Open-Source DevOps Utilities</a>
-      </h3>
+      </h2>
       <span class="project-badge">Linux Operations</span>
     </div>
     <div class="project-card-body">

@@ -11,88 +11,35 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 }
 
 .about-hero-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  padding: 1.5rem 0 2rem;
-  border-bottom: 2px solid var(--border);
-  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: start;
+  gap: 1rem 3rem;
+  padding: 2rem 0 1rem;
 }
 
 .about-hero-info {
-  flex: 1;
+  display: contents;
 }
 
 .about-hero-name {
-  font-size: 2.35rem;
+  grid-column: 1;
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--text-main);
-  line-height: 1.15;
-  margin: 0 0 0.35rem;
-}
-
-.about-hero-role {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 0.75rem;
-}
-
-.about-hero-summary {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-
-.about-contact-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.25rem;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.about-contact-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  text-decoration: none !important;
-  color: var(--text-muted) !important;
-  transition: color 0.15s ease;
-}
-
-.about-contact-item a {
-  color: inherit !important;
-  text-decoration: none !important;
-  font-weight: 500;
-}
-
-.about-contact-item i {
-  color: var(--primary);
-}
-
-.about-contact-item:hover, .about-contact-item a:hover {
-  color: var(--primary) !important;
+  line-height: 1;
+  margin: 0;
 }
 
 .about-hero-photo-wrap {
-  flex-shrink: 0;
-  width: 170px;
-  height: 170px;
-  border-radius: var(--radius-lg);
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: 240px;
+  height: 300px;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  border: 2px solid var(--border);
-  box-shadow: var(--shadow-md);
   background: var(--surface);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.about-hero-photo-wrap:hover {
-  border-color: var(--primary-border);
-  transform: translateY(-2px);
 }
 
 .about-hero-photo {
@@ -102,126 +49,148 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
   display: block;
 }
 
+.about-hero-role {
+  grid-column: 1;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--primary);
+  max-width: 34ch;
+}
+
+.about-hero-summary {
+  grid-column: 1;
+  font-size: 1.0625rem;
+  color: var(--text-main);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.about-contact-grid {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.about-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+}
+
+.about-contact-item a {
+  color: inherit;
+  font-weight: 500;
+}
+
+.about-contact-item i {
+  color: var(--primary);
+}
+
+.about-contact-item a:hover {
+  color: var(--primary);
+}
+
 .hero-actions {
   display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 0.5rem;
-  margin: 1.25rem 0 2rem;
-  padding-bottom: 4px;
-  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
 }
 
 .hero-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.84rem;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 1rem;
   font-weight: 600;
-  padding: 0.5rem 0.85rem;
+  padding: 0.6rem 1.1rem;
   border-radius: var(--radius-sm);
-  text-decoration: none !important;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.15s ease;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-main) !important;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s var(--ease-out);
+  background: var(--tag-bg);
+  color: var(--text-main);
+}
+
+.hero-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.hero-btn:active {
+  transform: scale(0.97);
 }
 
 .hero-btn-primary {
   background: var(--primary);
-  color: #ffffff !important;
-  border-color: var(--primary);
+  color: var(--on-primary);
 }
 
 .hero-btn-primary:hover {
   background: var(--primary-dark);
-  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
-  color: #ffffff !important;
+  color: var(--on-primary);
 }
 
-.hero-btn-outline:hover {
-  border-color: var(--primary);
-  color: var(--primary) !important;
-  background: var(--primary-light);
+html[data-theme='dark'] .hero-btn:hover {
+  color: var(--primary);
 }
 
-/* Research Interests in a single horizontal row */
+html[data-theme='dark'] .hero-btn-primary:hover {
+  background: #7dd3fc;
+  color: var(--on-primary);
+}
+
+.about-section {
+  margin-top: 6rem;
+}
+
+.about-section h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin: 0 0 1.5rem;
+}
+
 .research-single-line {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin: 1.25rem 0 2.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .research-card-compact {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--primary);
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  transition: all 0.15s ease;
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
 }
 
-.research-card-compact:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary-border);
-  box-shadow: var(--shadow-md);
-}
-
-.research-card-compact h5 {
-  font-size: 0.86rem;
+.research-card-compact h3 {
+  font-size: 1.3rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-main);
-  margin: 0 0 0.3rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  line-height: 1.3;
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
 }
 
 .research-card-compact p {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-  margin: 0;
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 1.75rem 0 0.75rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-head h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 1rem;
   color: var(--text-main);
+  line-height: 1.6;
   margin: 0;
-}
-
-.section-head i {
-  color: var(--primary);
-  font-size: 1.15rem;
 }
 
 .bg-feature-box {
   background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.35rem 1.5rem;
-  margin: 1rem 0 2rem;
-  box-shadow: var(--shadow-sm);
+  padding: 1.75rem 2rem;
 }
 
 .bg-feature-box ul {
@@ -230,10 +199,11 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 }
 
 .bg-feature-box li {
-  margin-bottom: 0.65rem;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  margin-bottom: 0.85rem;
+  font-size: 1rem;
+  color: var(--text-main);
+  line-height: 1.65;
+  max-width: 70ch;
 }
 
 .bg-feature-box li:last-child {
@@ -241,107 +211,106 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 }
 
 .bg-feature-box strong {
-  color: var(--text-main);
+  font-weight: 700;
 }
 
-@media (max-width: 900px) {
-  .research-single-line {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   .about-hero-container {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
   }
   .about-hero-photo-wrap {
-    width: 120px;
-    height: 120px;
+    grid-column: 1;
+    grid-row: 1;
+    width: 140px;
+    height: 160px;
   }
-  .about-hero-name {
-    font-size: 1.85rem;
+  .about-hero-name,
+  .about-hero-role,
+  .about-hero-summary,
+  .about-contact-grid {
+    grid-column: 1;
   }
   .research-single-line {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-section {
+    margin-top: 4rem;
+  }
+  .bg-feature-box {
+    padding: 1.25rem;
   }
 }
 </style>
 
-<!-- Hero Section with Photo right in front of name -->
+<!-- Hero: the name leads, the portrait answers it on the far side -->
 <div class="about-hero-container">
   <div class="about-hero-info">
     <h1 class="about-hero-name">Yousef Akbari</h1>
-    <div class="about-hero-role">Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision)</div>
-    <div class="about-hero-summary">
+    <div class="about-hero-role rise" style="--i: 1">Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision)</div>
+    <div class="about-hero-summary rise" style="--i: 2">
       Computer Engineering graduate (Artificial Intelligence major) and DevOps Engineer &amp; Product Manager with 2.5+ years hands-on experience in containerized deployment (Docker), enterprise virtualization (VMware ESXi), storage resilience (TrueNAS ZFS), and automated operational pipelines. Following Systems &amp; DevOps work at Khademan Emam Zaman, currently deploying containerized face detection, face recognition and license plate recognition services on GPU servers at Bina Ofogh Nazer (Titek, Oct 2026 – Present). Preparing for M.Sc. graduate research positions (Fall 2027).
     </div>
-    <div class="about-contact-grid">
+    <div class="about-contact-grid rise" style="--i: 3">
       <span class="about-contact-item"><i class="fa-solid fa-location-dot"></i> Mashhad, Iran</span>
       <span class="about-contact-item"><a href="mailto:usfakbari@gmail.com"><i class="fa-solid fa-envelope"></i> usfakbari@gmail.com</a></span>
       <span class="about-contact-item"><a href="https://github.com/USFAkbari" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></span>
       <span class="about-contact-item"><a href="https://linkedin.com/in/yousefakbari" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></span>
     </div>
   </div>
-  <div class="about-hero-photo-wrap">
-    <img src="/assets/img/prof_pic.jpg" alt="Yousef Akbari" class="about-hero-photo">
+  <div class="about-hero-photo-wrap rise" style="--i: 2">
+    <img src="/assets/img/prof_pic.jpg" alt="Portrait of Yousef Akbari" class="about-hero-photo" width="240" height="300">
   </div>
 </div>
 
 <!-- Quick Navigation Action Buttons -->
-<div class="hero-actions">
-  <a href="/cv/" class="hero-btn hero-btn-primary"><i class="fa-solid fa-address-card"></i> View Full Academic CV</a>
-  <a href="/transcripts/" class="hero-btn hero-btn-outline"><i class="fa-solid fa-graduation-cap"></i> View Transcripts &amp; GPA</a>
-  <a href="/assets/pdf/Yousef_Akbari_Academic_CV.pdf" target="_blank" class="hero-btn hero-btn-outline"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
-  <a href="/projects/" class="hero-btn hero-btn-outline"><i class="fa-solid fa-diagram-project"></i> Featured Projects</a>
-  <a href="mailto:usfakbari@gmail.com" class="hero-btn hero-btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Directly</a>
+<div class="hero-actions rise" style="--i: 4">
+  <a href="/cv/" class="hero-btn hero-btn-primary"><i class="fa-solid fa-address-card"></i> View full academic CV</a>
+  <a href="/transcripts/" class="hero-btn"><i class="fa-solid fa-graduation-cap"></i> View transcripts &amp; GPA</a>
+  <a href="/assets/pdf/Yousef_Akbari_Academic_CV.pdf" target="_blank" class="hero-btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
+  <a href="/projects/" class="hero-btn"><i class="fa-solid fa-diagram-project"></i> Featured projects</a>
+  <a href="mailto:usfakbari@gmail.com" class="hero-btn"><i class="fa-solid fa-paper-plane"></i> Contact directly</a>
 </div>
 
-<!-- Research Interests (Single Line 2-Column Grid) -->
-<div class="section-head">
-  <i class="fa-solid fa-compass"></i>
-  <h3>Research Interests</h3>
-</div>
-
-<div class="research-single-line">
-  <div class="research-card-compact">
-    <h5><i class="fa-solid fa-eye" style="color: var(--primary);"></i> MLOps &amp; Systems for CV</h5>
-    <p>Deployment, GPU inference serving, monitoring, and CI/CD for production vision models such as face and license plate recognition.</p>
+<!-- Research interests -->
+<section class="about-section reveal" aria-labelledby="research-interests">
+  <h2 id="research-interests">Research interests</h2>
+  <div class="research-single-line">
+    <div class="research-card-compact">
+      <h3>MLOps &amp; Systems for CV</h3>
+      <p>Deployment, GPU inference serving, monitoring, and CI/CD for production vision models such as face and license plate recognition.</p>
+    </div>
+    <div class="research-card-compact">
+      <h3>Cloud-Native &amp; Reliable Systems</h3>
+      <p>Containerized, high-availability infrastructure, fault tolerance, and observability for multi-service workloads.</p>
+    </div>
   </div>
-  <div class="research-card-compact">
-    <h5><i class="fa-solid fa-server" style="color: var(--primary);"></i> Cloud-Native &amp; Reliable Systems</h5>
-    <p>Containerized, high-availability infrastructure, fault tolerance, and observability for multi-service workloads.</p>
+</section>
+
+<!-- Academic & technical highlights -->
+<section class="about-section reveal" aria-labelledby="highlights">
+  <h2 id="highlights">Academic &amp; technical highlights</h2>
+  <div class="bg-feature-box">
+    <ul>
+      <li>
+        <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (Sep 2016 – Sep 2022).
+      </li>
+      <li>
+        <strong>Core Academic Coursework:</strong> Artificial Intelligence, Computer Vision, Image Processing, Data Structures &amp; Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability &amp; Statistics.
+      </li>
+      <li>
+        <strong>Systems Engineering in Production:</strong>
+        <ul>
+          <li><em>Bina Ofogh Nazer (Titek):</em> Deploy containerized face detection, face recognition and license plate recognition services on GPU servers for an intelligent video surveillance product (Oct 2026 – Present).</li>
+          <li><em>Khademan Emam Zaman (shamim313.com):</em> Administered multi-node VMware ESXi hosting ~10 production VMs serving <strong>100,000+ registered users</strong>, automated TrueNAS ZFS snapshots, and containerized 5+ production services.</li>
+          <li><em>Part Software Group:</em> Managed infrastructure operations for <strong>200+ virtual machines</strong> across 4 lifecycle environments.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Military Service:</strong> Mandatory national service (Jan 2023 – Apr 2024).
+      </li>
+      <li>
+        <strong>Language Proficiency:</strong> Persian (Native), English (IELTS Academic in preparation, test planned for early 2027).
+      </li>
+    </ul>
   </div>
-</div>
-
-<!-- Academic & Technical Highlights -->
-<div class="section-head">
-  <i class="fa-solid fa-graduation-cap"></i>
-  <h3>Academic &amp; Technical Highlights</h3>
-</div>
-
-<div class="bg-feature-box">
-  <ul>
-    <li>
-      <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (Sep 2016 – Sep 2022).
-    </li>
-    <li>
-      <strong>Core Academic Coursework:</strong> Artificial Intelligence, Computer Vision, Image Processing, Data Structures &amp; Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability &amp; Statistics.
-    </li>
-    <li>
-      <strong>Systems Engineering in Production:</strong>
-      <ul>
-        <li><em>Bina Ofogh Nazer (Titek):</em> Deploy containerized face detection, face recognition and license plate recognition services on GPU servers for an intelligent video surveillance product (Oct 2026 – Present).</li>
-        <li><em>Khademan Emam Zaman (shamim313.com):</em> Administered multi-node VMware ESXi hosting ~10 production VMs serving <strong>100,000+ registered users</strong>, automated TrueNAS ZFS snapshots, and containerized 5+ production services.</li>
-        <li><em>Part Software Group:</em> Managed infrastructure operations for <strong>200+ virtual machines</strong> across 4 lifecycle environments.</li>
-      </ul>
-    </li>
-    <li>
-      <strong>Military Service:</strong> Mandatory national service (Jan 2023 – Apr 2024).
-    </li>
-    <li>
-      <strong>Language Proficiency:</strong> Persian (Native), English (IELTS Academic in preparation, test planned for early 2027).
-    </li>
-  </ul>
-</div>
+</section>

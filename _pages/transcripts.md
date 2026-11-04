@@ -25,7 +25,7 @@ nav_order: 4
 
 /* Header */
 .transcript-header {
-    margin-bottom: 2.5rem;
+    margin-bottom: 4rem;
 }
 
 .header-top {

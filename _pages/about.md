@@ -6,8 +6,13 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 ---
 
 <style>
+/* The hero name is this page's visible title; keep the layout's header for assistive tech only. */
 .post-header {
-  display: none !important;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .about-hero-container {
@@ -265,21 +270,21 @@ html[data-theme='dark'] .hero-btn-primary:hover {
 <!-- Quick Navigation Action Buttons -->
 <div class="hero-actions rise" style="--i: 4">
   <a href="/cv/" class="hero-btn hero-btn-primary"><i class="fa-solid fa-address-card"></i> View full academic CV</a>
-  <a href="/transcripts/" class="hero-btn"><i class="fa-solid fa-graduation-cap"></i> View transcripts &amp; GPA</a>
+  <a href="/transcripts/" class="hero-btn"><i class="fa-solid fa-graduation-cap"></i> Transcripts &amp; GPA</a>
   <a href="/assets/pdf/Yousef_Akbari_Academic_CV.pdf" target="_blank" class="hero-btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
   <a href="/projects/" class="hero-btn"><i class="fa-solid fa-diagram-project"></i> Featured projects</a>
-  <a href="mailto:usfakbari@gmail.com" class="hero-btn"><i class="fa-solid fa-paper-plane"></i> Contact directly</a>
+  <a href="mailto:usfakbari@gmail.com" class="hero-btn"><i class="fa-solid fa-paper-plane"></i> Contact</a>
 </div>
 
 <!-- Research interests -->
-<section class="about-section reveal" aria-labelledby="research-interests">
-  <h2 id="research-interests">Research interests</h2>
+<section class="about-section" aria-labelledby="research-interests">
+  <h2 id="research-interests" class="reveal">Research interests</h2>
   <div class="research-single-line">
-    <div class="research-card-compact">
+    <div class="research-card-compact reveal">
       <h3>MLOps &amp; Systems for CV</h3>
       <p>Deployment, GPU inference serving, monitoring, and CI/CD for production vision models such as face and license plate recognition.</p>
     </div>
-    <div class="research-card-compact">
+    <div class="research-card-compact reveal">
       <h3>Cloud-Native &amp; Reliable Systems</h3>
       <p>Containerized, high-availability infrastructure, fault tolerance, and observability for multi-service workloads.</p>
     </div>
@@ -287,9 +292,9 @@ html[data-theme='dark'] .hero-btn-primary:hover {
 </section>
 
 <!-- Academic & technical highlights -->
-<section class="about-section reveal" aria-labelledby="highlights">
-  <h2 id="highlights">Academic &amp; technical highlights</h2>
-  <div class="bg-feature-box">
+<section class="about-section" aria-labelledby="highlights">
+  <h2 id="highlights" class="reveal">Academic &amp; technical highlights</h2>
+  <div class="bg-feature-box reveal">
     <ul>
       <li>
         <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (Sep 2016 – Sep 2022).

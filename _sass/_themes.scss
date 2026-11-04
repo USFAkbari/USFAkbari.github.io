@@ -136,6 +136,27 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Page titles from the layout: lead the page at display size. */
+.post-header .post-title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--text-main);
+}
+
+.post-header .post-description {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  max-width: 60ch;
+}
+
+.container {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
 /* Browser surfaces take the palette. */
 ::selection {
   background: var(--primary);

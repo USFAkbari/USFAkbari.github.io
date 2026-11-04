@@ -134,8 +134,12 @@ html[data-theme='dark'] .btn-action-primary:hover {
     font-size: 1rem;
     font-weight: 500;
     color: var(--text-muted);
-    margin-bottom: 0.25rem;
+    margin: 0.35rem 0 0;
 }
+
+.kpi-card:nth-child(2) { --i: 1; }
+.kpi-card:nth-child(3) { --i: 2; }
+.kpi-card:nth-child(4) { --i: 3; }
 
 .kpi-card.highlight .kpi-label {
     color: var(--primary-dark);
@@ -562,7 +566,7 @@ html[data-theme='dark'] .filter-btn:hover {
     <!-- Header -->
     <header class="transcript-header">
         <div class="header-top">
-            <div class="name-title">
+            <div class="name-title rise">
                 <h2>Academic Transcripts & GPA Breakdown</h2>
                 <div class="target-role">B.Sc. in Computer Engineering &bull; Artificial Intelligence Specialization</div>
                 <div class="academic-subtext">
@@ -570,7 +574,7 @@ html[data-theme='dark'] .filter-btn:hover {
                     <strong>Status:</strong> 144 Completed Credits &bull; Unofficial Academic Evaluation
                 </div>
             </div>
-            <div class="header-actions">
+            <div class="header-actions rise" style="--i: 1">
                 <a class="btn-action btn-action-primary" href="{{ '/assets/pdf/Yousef_Akbari_Last_2_Years_Transcript.pdf' | relative_url }}" target="_blank">
                     <i class="fa-solid fa-file-pdf"></i> Last 2 Years PDF
                 </a>
@@ -586,33 +590,33 @@ html[data-theme='dark'] .filter-btn:hover {
 
     <!-- Executive KPI Summary Cards -->
     <div class="kpi-grid">
-        <div class="kpi-card highlight">
-            <div class="kpi-label">Last 2 Years GPA (20-pt)</div>
+        <div class="kpi-card highlight rise">
             <div class="kpi-value">16.54<span class="kpi-unit">/20</span></div>
+            <div class="kpi-label">Last 2 Years GPA (20-pt)</div>
             <div class="kpi-sub">
                 <span class="badge-surge">82.72%</span> First Class Equiv.
             </div>
         </div>
 
-        <div class="kpi-card">
-            <div class="kpi-label">WES Canada Scale</div>
+        <div class="kpi-card rise">
             <div class="kpi-value">3.36<span class="kpi-unit">/4.0</span></div>
+            <div class="kpi-label">WES Canada Scale</div>
             <div class="kpi-sub">
                 <span class="badge-surge">+0.62</span> vs Cumulative (2.74)
             </div>
         </div>
 
-        <div class="kpi-card">
-            <div class="kpi-label">OMSAS Ontario Scale</div>
+        <div class="kpi-card rise">
             <div class="kpi-value">3.61<span class="kpi-unit">/4.0</span></div>
+            <div class="kpi-label">OMSAS Ontario Scale</div>
             <div class="kpi-sub">
                 <span class="badge-surge">+0.39</span> vs Cumulative (3.22)
             </div>
         </div>
 
-        <div class="kpi-card">
-            <div class="kpi-label">Western Canada (UBC/SFU)</div>
+        <div class="kpi-card rise">
             <div class="kpi-value">3.83<span class="kpi-unit">/4.33</span></div>
+            <div class="kpi-label">Western Canada (UBC/SFU)</div>
             <div class="kpi-sub">
                 <span class="badge-surge">+0.48</span> vs Cumulative (3.35)
             </div>
@@ -620,10 +624,10 @@ html[data-theme='dark'] .filter-btn:hover {
     </div>
 
     <!-- Multi-Scale Conversion Matrix -->
-    <section class="t-section reveal">
+    <section class="t-section">
         <div class="section-header">
             <div class="section-title-wrap">
-                <h2 class="section-title">Comparative GPA conversion matrix</h2>
+                <h2 class="section-title reveal">Comparative GPA conversion matrix</h2>
             </div>
             <span class="section-note">Admissions Evaluation Baseline</span>
         </div>
@@ -675,10 +679,10 @@ html[data-theme='dark'] .filter-btn:hover {
     </section>
 
     <!-- Semester-by-Semester Progression -->
-    <section class="t-section reveal">
+    <section class="t-section">
         <div class="section-header">
             <div class="section-title-wrap">
-                <h2 class="section-title">Last 2 years semester progression</h2>
+                <h2 class="section-title reveal">Last 2 years semester progression</h2>
             </div>
             <span class="section-note">Senior Specialization & Upward Trajectory</span>
         </div>
@@ -742,10 +746,10 @@ html[data-theme='dark'] .filter-btn:hover {
     </section>
 
     <!-- Detailed Coursework Breakdown Table -->
-    <section class="t-section reveal">
+    <section class="t-section">
         <div class="section-header">
             <div class="section-title-wrap">
-                <h2 class="section-title">Coursework details (last 2 years / {{ courses.size }} Courses)</h2>
+                <h2 class="section-title reveal">Coursework details (last 2 years / {{ courses.size }} Courses)</h2>
             </div>
             <span class="section-note">{{ total_credits | round }} Completed Credits</span>
         </div>
@@ -792,10 +796,10 @@ html[data-theme='dark'] .filter-btn:hover {
     </section>
 
     <!-- Download Center & Document Hub -->
-    <section class="t-section reveal">
+    <section class="t-section">
         <div class="section-header">
             <div class="section-title-wrap">
-                <h2 class="section-title">Official download center & datasets</h2>
+                <h2 class="section-title reveal">Official download center & datasets</h2>
             </div>
             <span class="section-note">PDF, CSV & Excel Formats</span>
         </div>
@@ -871,7 +875,7 @@ html[data-theme='dark'] .filter-btn:hover {
     </section>
 
     <!-- Notes & Scale Context for Graduate Committees -->
-    <section class="t-section reveal">
+    <section class="t-section">
         <div class="notes-card">
             <strong>Notes on Grading System & Conversions for Graduate Admissions:</strong>
             <ul>

@@ -1,0 +1,17 @@
+---
+version: 1
+overrides:
+  _sass/_themes.scss:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: _sass/_themes.scss
+    upstream_sha256: b581e43dcfbf21c14f388e2b585474c886fad62f6b5a0444f7832e7f69745f1f
+    local_sha256: 8d432841e16ca5e10ad473c7433aa9244e7e4f80cc39d70bcc6af9fab89af4c3
+    acknowledged_at: '2026-11-04'
+  _sass/_variables.scss:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: _sass/_variables.scss
+    upstream_sha256: 8a6b3e6a2dfcda6c7973dc7b19872f02d66d6c78bac677fc2dff0e272b3ebc84
+    local_sha256: 1a1d5b59207160e0efd71499ef6a242abdbad6fb4cf265c5f5b3b4bd2c36ae03
+    acknowledged_at: '2026-11-04'

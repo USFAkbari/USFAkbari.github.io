@@ -581,7 +581,7 @@ nav_order: 4
                     <tr>
                         <th>Grading Standard / Evaluation Scale</th>
                         <th>Cumulative (144 Credits)</th>
-                        <th>Last 2 Years / Senior ~60 Credits (59 Cr)</th>
+                        <th>Last 2 Years (65 Credits)</th>
                         <th>Academic Standing</th>
                     </tr>
                 </thead>
@@ -759,7 +759,7 @@ nav_order: 4
                         <div>
                             <h3 class="download-card-title">Last 2 Years Unofficial Transcript</h3>
                             <p class="download-card-desc">
-                                Senior curriculum breakdown (59-65 credits) covering specialized AI, systems, and engineering courses with GPA calculations.
+                                Senior curriculum breakdown (65 credits) covering specialized AI, systems, and engineering courses with GPA calculations.
                             </p>
                         </div>
                     </div>

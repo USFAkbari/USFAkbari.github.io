@@ -1,6 +1,6 @@
 # Yousef Akbari — Academic Website
 
-Personal academic website and portfolio of Yousef Akbari (DevOps Engineer & Product Manager, Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision)), built using the [al-folio](https://github.com/alshedivat/al-folio) Jekyll template and hosted on [GitHub Pages](https://pages.github.com/).
+Personal academic website and portfolio of Yousef Akbari (DevOps engineer and prospective M.Sc. candidate), built using the [al-folio](https://github.com/alshedivat/al-folio) Jekyll template and hosted on [GitHub Pages](https://pages.github.com/).
 
 ## Live Website
 

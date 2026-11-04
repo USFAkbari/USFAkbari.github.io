@@ -10,9 +10,9 @@ contact_note: >
   Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision).
   Currently based in Mashhad, Iran. Open to research opportunities.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  DevOps Engineer with 2.5+ years experience in VMware ESXi, Docker containerization, TrueNAS ZFS storage, and FreePBX VoIP systems.
+  DevOps engineer and prospective M.Sc. candidate in Computer Science.
   Bachelor's in Computer Engineering (AI) from Azad University, North Tehran Branch.
-  Research interests in MLOps and Systems for Computer Vision, and Cloud-Native and Reliable Systems.
+  Research interests: MLOps and systems for computer vision, and cloud-native and reliable systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.

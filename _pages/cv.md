@@ -438,14 +438,12 @@ html[data-theme='dark'] .tag-accent {
             <h2 class="section-title">Research Interests</h2>
         </div>
         <div class="interests-grid">
+            {%- for i in site.data.resume.interests %}
             <div class="interest-card">
-                <strong>MLOps and Systems for Computer Vision</strong>
-                <p>Deployment, GPU inference serving, monitoring, and CI/CD for production vision models such as face and license plate recognition.</p>
+                <strong>{{ i.name | escape }}</strong>
+                <p>{{ i.summary | escape }}</p>
             </div>
-            <div class="interest-card">
-                <strong>Cloud-Native and Reliable Systems</strong>
-                <p>Containerized, high-availability infrastructure, fault tolerance, and observability for multi-service workloads.</p>
-            </div>
+            {%- endfor %}
         </div>
     </section>
 
@@ -455,19 +453,23 @@ html[data-theme='dark'] .tag-accent {
             <span class="section-icon"><i class="fa-solid fa-graduation-cap"></i></span>
             <h2 class="section-title">Education</h2>
         </div>
+        {%- for e in site.data.resume.education %}
         <div class="entry">
             <div class="entry-header">
-                <span class="entry-title">Bachelor of Engineering in Computer Engineering (Artificial Intelligence)</span>
-                <span class="entry-date">Sep 2016 – Sep 2022</span>
+                <span class="entry-title">{{ e.studyType | escape }} in {{ e.area | escape }}</span>
+                <span class="entry-date">{{ e.startDate | date: "%b %Y" }} – {{ e.endDate | date: "%b %Y" }}</span>
             </div>
-            <div class="entry-subtitle">Azad University, North Tehran Branch <span>&bull; Tehran, Iran</span></div>
+            <div class="entry-subtitle">{{ e.institution | escape }} <span>&bull; {{ e.location | escape }}</span></div>
             <div class="entry-description">
-                <strong>Relevant Coursework:</strong> Artificial Intelligence, Computer Vision, Image Processing, Data Structures & Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability & Statistics.
+                <strong>Relevant Coursework:</strong> {{ e.courses | join: ", " | escape }}.
             </div>
+            {%- if e.score != "" %}
             <div class="entry-description">
-                <strong>Average:</strong> last two years 16.54/20 (82.7%); cumulative 14.61/20 (73.0%).
+                <strong>Average:</strong> {{ e.score | escape }}.
             </div>
+            {%- endif %}
         </div>
+        {%- endfor %}
     </section>
 
     <!-- Technical Skills -->
@@ -573,56 +575,20 @@ html[data-theme='dark'] .tag-accent {
             <h2 class="section-title">Professional Experience</h2>
         </div>
 
+        {%- for w in site.data.resume.work %}
         <div class="entry">
             <div class="entry-header">
-                <span class="entry-title">DevOps Engineer & Product Manager</span>
-                <span class="entry-date">Oct 2026 – Present</span>
+                <span class="entry-title">{{ w.position | escape }}</span>
+                <span class="entry-date">{{ w.startDate | date: "%b %Y" }} – {% if w.endDate == "" %}Present{% else %}{{ w.endDate | date: "%b %Y" }}{% endif %}</span>
             </div>
-            <div class="entry-subtitle">Bina Ofogh Nazer (Titek) <span>&bull; Iran</span></div>
+            <div class="entry-subtitle">{{ w.name | escape }}{% if w.location != "" %} <span>&bull; {{ w.location | escape }}</span>{% endif %}</div>
             <ul class="entry-list">
-                <li>Deploy containerized face detection, face recognition, and license plate recognition services with Docker for an intelligent video surveillance (CCTV) product.</li>
-                <li>Maintain the GPU servers that run model inference, and handle monitoring and CI/CD for the production vision services.</li>
-                <li>Manage the intelligent video surveillance product; represented the company at the Petrofan exhibition, presenting the system to visitors.</li>
+                {%- for h in w.highlights %}
+                <li>{{ h | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+                {%- endfor %}
             </ul>
         </div>
-
-        <div class="entry">
-            <div class="entry-header">
-                <span class="entry-title">Systems & DevOps Engineer</span>
-                <span class="entry-date">Jan 2025 – Oct 2026</span>
-            </div>
-            <div class="entry-subtitle">Khademan Emam Zaman <span>&bull; Mashhad, Iran</span></div>
-            <ul class="entry-list">
-                <li>Administered a multi-node VMware ESXi environment hosting approximately 10 production VMs for a nationally distributed platform serving <strong>100,000+ registered users</strong>.</li>
-                <li>Containerized 5+ production services with Docker, reducing deployment time by approximately 10% and limiting configuration drift.</li>
-                <li>Automated backup and maintenance workflows with Veeam and Bash, recovering approximately 3–4 hours per week and reducing manual errors.</li>
-                <li>Maintained zero-downtime operation for 6+ months on a FreePBX VoIP system supporting 20+ staff extensions.</li>
-                <li>Managed MikroTik networking (VLAN segmentation, firewall rules, DHCP, access control) and TrueNAS ZFS storage with automated snapshots for 1–10 TB of data.</li>
-            </ul>
-        </div>
-
-        <div class="entry">
-            <div class="entry-header">
-                <span class="entry-title">DevOps Engineer</span>
-                <span class="entry-date">Apr 2024 – Jan 2025</span>
-            </div>
-            <div class="entry-subtitle">Part Software Group <span>&bull; Mashhad, Iran</span></div>
-            <ul class="entry-list">
-                <li>Managed <strong>200+ virtual machines</strong> across development, staging, QA, and production environments.</li>
-                <li>Standardized deployment workflows on the company's in-house Docker container platform (Kakado), and supported OS hardening, patching, monitoring, and weekly releases across 4+ environments.</li>
-            </ul>
-        </div>
-
-        <div class="entry">
-            <div class="entry-header">
-                <span class="entry-title">Mandatory Military Service</span>
-                <span class="entry-date">Jan 2023 – Apr 2024</span>
-            </div>
-            <div class="entry-subtitle">Islamic Republic of Iran Armed Forces <span>&bull; Iran</span></div>
-            <ul class="entry-list">
-                <li>Completed compulsory national service.</li>
-            </ul>
-        </div>
+        {%- endfor %}
     </section>
 
     <!-- Open Source & Selected Projects -->
@@ -667,8 +633,9 @@ html[data-theme='dark'] .tag-accent {
                 <h2 class="section-title">Certifications</h2>
             </div>
             <ul class="entry-list">
-                <li><strong>Crash Course on Python</strong> &bull; Google / Coursera (Completed)</li>
-                <li><strong>Using Python to Interact with the OS</strong> &bull; Google / Coursera (In progress)</li>
+                {%- for c in site.data.resume.certificates %}
+                <li><strong>{{ c.name | escape }}</strong> &bull; {{ c.issuer | escape }}</li>
+                {%- endfor %}
             </ul>
         </section>
 
@@ -678,8 +645,9 @@ html[data-theme='dark'] .tag-accent {
                 <h2 class="section-title">Languages</h2>
             </div>
             <ul class="entry-list">
-                <li><strong>Persian (Farsi):</strong> Native</li>
-                <li><strong>English:</strong> IELTS Academic in preparation (test planned for early 2027)</li>
+                {%- for l in site.data.resume.languages %}
+                <li><strong>{{ l.language | escape }}:</strong> {{ l.fluency | escape }}</li>
+                {%- endfor %}
             </ul>
         </section>
     </div>

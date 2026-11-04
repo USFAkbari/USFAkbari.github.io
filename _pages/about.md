@@ -2,7 +2,7 @@
 layout: page
 title: about
 permalink: /
-description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Candidate in Computer Science & Software Engineering.
+description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision).
 ---
 
 <style>
@@ -150,7 +150,7 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 /* Research Interests in a single horizontal row */
 .research-single-line {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.75rem;
   margin: 1.25rem 0 2.25rem;
 }
@@ -273,9 +273,9 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 <div class="about-hero-container">
   <div class="about-hero-info">
     <h1 class="about-hero-name">Yousef Akbari</h1>
-    <div class="about-hero-role">Prospective M.Sc. Candidate &bull; Computer Science / Software Engineering</div>
+    <div class="about-hero-role">Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision)</div>
     <div class="about-hero-summary">
-      Computer Engineering graduate (Artificial Intelligence major) and active Systems &amp; DevOps Engineer with 2+ years hands-on experience in container orchestration (Docker), enterprise virtualization (VMware ESXi), storage resilience (TrueNAS ZFS), and automated operational pipelines. Preparing for M.Sc. graduate research positions (Fall 2027).
+      Computer Engineering graduate (Artificial Intelligence major) and DevOps Engineer &amp; Product Manager with 2.5+ years hands-on experience in containerized deployment (Docker), enterprise virtualization (VMware ESXi), storage resilience (TrueNAS ZFS), and automated operational pipelines. Following Systems &amp; DevOps work at Khademan Emam Zaman, currently deploying containerized face detection, face recognition and license plate recognition services on GPU servers at Bina Ofogh Nazer (Titek, Oct 2026 – Present). Preparing for M.Sc. graduate research positions (Fall 2027).
     </div>
     <div class="about-contact-grid">
       <span class="about-contact-item"><i class="fa-solid fa-location-dot"></i> Mashhad, Iran</span>
@@ -298,7 +298,7 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
   <a href="mailto:usfakbari@gmail.com" class="hero-btn hero-btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Directly</a>
 </div>
 
-<!-- Research Interests (Single Line 4-Column Grid) -->
+<!-- Research Interests (Single Line 2-Column Grid) -->
 <div class="section-head">
   <i class="fa-solid fa-compass"></i>
   <h3>Research Interests</h3>
@@ -306,20 +306,12 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 
 <div class="research-single-line">
   <div class="research-card-compact">
-    <h5><i class="fa-solid fa-eye" style="color: var(--primary);"></i> Applied AI &amp; CV</h5>
-    <p>Image processing, feature extraction, and pattern recognition on scientific datasets.</p>
+    <h5><i class="fa-solid fa-eye" style="color: var(--primary);"></i> MLOps &amp; Systems for CV</h5>
+    <p>Deployment, GPU inference serving, monitoring, and CI/CD for production vision models such as face and license plate recognition.</p>
   </div>
   <div class="research-card-compact">
-    <h5><i class="fa-solid fa-microchip" style="color: var(--primary);"></i> MLOps</h5>
-    <p>Bridging ML to production with container pipelines and automated quality gates.</p>
-  </div>
-  <div class="research-card-compact">
-    <h5><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Reliability</h5>
-    <p>Empirical evaluation of canary/blue-green deployments and system resilience.</p>
-  </div>
-  <div class="research-card-compact">
-    <h5><i class="fa-solid fa-server" style="color: var(--primary);"></i> Cloud-Native</h5>
-    <p>Distributed container architectures, cluster automation, and storage resilience.</p>
+    <h5><i class="fa-solid fa-server" style="color: var(--primary);"></i> Cloud-Native &amp; Reliable Systems</h5>
+    <p>Containerized, high-availability infrastructure, fault tolerance, and observability for multi-service workloads.</p>
   </div>
 </div>
 
@@ -332,7 +324,7 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 <div class="bg-feature-box">
   <ul>
     <li>
-      <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (2016–2021).
+      <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (Sep 2016 – Sep 2022).
     </li>
     <li>
       <strong>Core Academic Coursework:</strong> Artificial Intelligence, Computer Vision, Image Processing, Data Structures &amp; Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability &amp; Statistics.
@@ -340,12 +332,16 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
     <li>
       <strong>Systems Engineering in Production:</strong>
       <ul>
-        <li><em>Khademan Emam Zaman (shamim313.com):</em> Administered multi-node VMware ESXi hosting ~10 production VMs serving <strong>100,000+ registered users</strong>, automated TrueNAS ZFS snapshots, and containerized 15+ production services.</li>
+        <li><em>Bina Ofogh Nazer (Titek):</em> Deploy containerized face detection, face recognition and license plate recognition services on GPU servers for an intelligent video surveillance product (Oct 2026 – Present).</li>
+        <li><em>Khademan Emam Zaman (shamim313.com):</em> Administered multi-node VMware ESXi hosting ~10 production VMs serving <strong>100,000+ registered users</strong>, automated TrueNAS ZFS snapshots, and containerized 5+ production services.</li>
         <li><em>Part Software Group:</em> Managed infrastructure operations for <strong>200+ virtual machines</strong> across 4 lifecycle environments.</li>
       </ul>
     </li>
     <li>
-      <strong>Language Proficiency:</strong> Persian (Native), English (Professional working proficiency, IELTS in active preparation).
+      <strong>Military Service:</strong> Mandatory national service (Jan 2023 – Apr 2024).
+    </li>
+    <li>
+      <strong>Language Proficiency:</strong> Persian (Native), English (IELTS Academic in preparation, test planned for early 2027).
     </li>
   </ul>
 </div>

@@ -7,12 +7,12 @@ first_name: Yousef
 middle_name: 
 last_name: Akbari
 contact_note: >
-  Prospective M.Sc. Candidate in Computer Science / Software Engineering.
+  Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision).
   Currently based in Mashhad, Iran. Open to research opportunities.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Systems and DevOps Engineer with 2+ years experience in VMware ESXi, Docker containerization, TrueNAS ZFS storage, and FreePBX VoIP systems.
+  DevOps Engineer with 2.5+ years experience in VMware ESXi, Docker containerization, TrueNAS ZFS storage, and FreePBX VoIP systems.
   Bachelor's in Computer Engineering (AI) from Azad University, North Tehran Branch.
-  Research interests in Applied AI/Computer Vision, MLOps, Cloud-Native Systems Architecture, and Software Reliability.
+  Research interests in MLOps and Systems for Computer Vision, and Cloud-Native and Reliable Systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.

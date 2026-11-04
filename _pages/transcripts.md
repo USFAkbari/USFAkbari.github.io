@@ -7,6 +7,14 @@ nav: true
 nav_order: 4
 ---
 
+{%- assign courses = site.data.transcripts.courses -%}
+{%- assign total_credits = 0.0 -%}
+{%- assign ai_count = 0 -%}
+{%- for c in courses %}
+{%- assign total_credits = total_credits | plus: c.credits -%}
+{%- if c.cat contains 'ai' %}{% assign ai_count = ai_count | plus: 1 %}{% endif -%}
+{%- endfor -%}
+
 <style>
 .transcript-container {
     max-width: 900px;
@@ -686,21 +694,22 @@ nav_order: 4
         <div class="section-header">
             <div class="section-title-wrap">
                 <span class="section-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-                <h2 class="section-title">Coursework Details (Last 2 Years / 29 Courses)</h2>
+                <h2 class="section-title">Coursework Details (Last 2 Years / {{ courses.size }} Courses)</h2>
             </div>
-            <span style="font-size: 0.8rem; color: var(--text-muted);">65 Completed Credits</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">{{ total_credits | round }} Completed Credits</span>
         </div>
 
         <!-- Filter & Search Controls -->
         <div class="filter-bar">
             <div class="filter-buttons">
-                <button class="filter-btn active" onclick="filterCourses('all', this)">All Semesters (29)</button>
-                <button class="filter-btn" onclick="filterCourses('ai', this)">AI & Core CS (8)</button>
-                <button class="filter-btn" onclick="filterCourses('1400-spring', this)">Spring 2022 (9)</button>
-                <button class="filter-btn" onclick="filterCourses('1400-fall', this)">Fall 2021 (7)</button>
-                <button class="filter-btn" onclick="filterCourses('1399-fall', this)">Fall 2020 (6)</button>
+                <button class="filter-btn active" data-filter="all">All Semesters ({{ courses.size }})</button>
+                <button class="filter-btn" data-filter="ai">AI &amp; Core CS ({{ ai_count }})</button>
+                {%- for s in site.data.transcripts.semesters %}
+                {%- assign n = courses | where: "sem", s.id %}
+                <button class="filter-btn" data-filter="{{ s.id }}">{{ s.label }} ({{ n.size }})</button>
+                {%- endfor %}
             </div>
-            <input type="text" id="courseSearch" class="search-input" placeholder="Search course name..." onkeyup="searchCourses()">
+            <input type="text" id="courseSearch" class="search-input" placeholder="Search course name...">
         </div>
 
         <div class="table-responsive">
@@ -716,247 +725,16 @@ nav_order: 4
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Fall 2020 -->
-                    <tr data-sem="1399-fall" data-cat="cs">
-                        <td>Fall 1399-1400</td>
-                        <td class="course-title-cell">Software Engineering 2</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>12.00</td>
-                        <td><span class="grade-pill grade-pass">C (2.0)</span></td>
+                    {%- for c in courses %}
+                    <tr data-sem="{{ c.sem }}" data-cat="{{ c.cat }}">
+                        <td>{{ c.term }}</td>
+                        <td class="course-title-cell">{{ c.title | escape }}</td>
+                        <td>{{ c.type }}</td>
+                        <td>{{ c.credits }}</td>
+                        <td>{{ c.score }}</td>
+                        <td><span class="grade-pill {{ c.pill }}">{{ c.grade }}</span></td>
                     </tr>
-                    <tr data-sem="1399-fall" data-cat="cs">
-                        <td>Fall 1399-1400</td>
-                        <td class="course-title-cell">Signals and Systems</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>10.00</td>
-                        <td><span class="grade-pill grade-pass">D (1.0)</span></td>
-                    </tr>
-                    <tr data-sem="1399-fall" data-cat="cs">
-                        <td>Fall 1399-1400</td>
-                        <td class="course-title-cell">Object-Oriented Systems Design</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>13.50</td>
-                        <td><span class="grade-pill grade-pass">C+ (2.3)</span></td>
-                    </tr>
-                    <tr data-sem="1399-fall" data-cat="cs">
-                        <td>Fall 1399-1400</td>
-                        <td class="course-title-cell">Microprocessors and Assembly Language</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>11.00</td>
-                        <td><span class="grade-pill grade-pass">D+ (1.3)</span></td>
-                    </tr>
-                    <tr data-sem="1399-fall" data-cat="gen">
-                        <td>Fall 1399-1400</td>
-                        <td class="course-title-cell">Analytical History of Early Islam</td>
-                        <td>Theoretical</td>
-                        <td>2.0</td>
-                        <td>18.50</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1399-fall" data-cat="gen">
-                        <td>Fall 1399-1400</td>
-                        <td class="course-title-cell">Thematic Interpretation of Nahj al-Balagha</td>
-                        <td>Theoretical</td>
-                        <td>2.0</td>
-                        <td>15.50</td>
-                        <td><span class="grade-pill grade-good">B+ (3.3)</span></td>
-                    </tr>
-
-                    <!-- Fall 2021 -->
-                    <tr data-sem="1400-fall" data-cat="cs">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Differential Equations</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>17.00</td>
-                        <td><span class="grade-pill grade-verygood">A (3.9)</span></td>
-                    </tr>
-                    <tr data-sem="1400-fall" data-cat="cs">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Programming Languages Design</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>12.00</td>
-                        <td><span class="grade-pill grade-pass">C (2.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-fall" data-cat="ai">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Fundamentals of Computational Intelligence (AI)</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>17.00</td>
-                        <td><span class="grade-pill grade-verygood">A (3.9)</span></td>
-                    </tr>
-                    <tr data-sem="1400-fall" data-cat="gen">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Familiarity with the Holy Quran</td>
-                        <td>Theoretical</td>
-                        <td>1.0</td>
-                        <td>20.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-fall" data-cat="cs">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Operating Systems</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>10.00</td>
-                        <td><span class="grade-pill grade-pass">D (1.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-fall" data-cat="cs">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Digital Systems Computer-Aided Design (CAD)</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>18.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-fall" data-cat="cs">
-                        <td>Fall 1400-1401</td>
-                        <td class="course-title-cell">Physics Laboratory 2</td>
-                        <td>Practical</td>
-                        <td>1.0</td>
-                        <td>10.50</td>
-                        <td><span class="grade-pill grade-pass">D+ (1.3)</span></td>
-                    </tr>
-
-                    <!-- Spring 2022 -->
-                    <tr data-sem="1400-spring" data-cat="gen">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Thoughts of the Imams of the Islamic Revolution</td>
-                        <td>Theoretical</td>
-                        <td>1.0</td>
-                        <td>18.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="ai cs">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Computer Networks</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>19.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="ai cs">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Internet Engineering</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>19.75</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="ai">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Fundamentals of Speech and Language Processing (NLP)</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>19.50</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="ai">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Robotics Principles</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>16.75</td>
-                        <td><span class="grade-pill grade-verygood">A- (3.7)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="ai">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Fundamentals of Computer Vision</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>17.75</td>
-                        <td><span class="grade-pill grade-verygood">A (3.9)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="ai cs">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Software Project (Senior Thesis / Capstone)</td>
-                        <td>Practical</td>
-                        <td>3.0</td>
-                        <td>20.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="gen">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Physical Education</td>
-                        <td>Theo/Prac</td>
-                        <td>1.0</td>
-                        <td>19.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-spring" data-cat="cs">
-                        <td>Spring 1400-1401</td>
-                        <td class="course-title-cell">Microprocessor Laboratory 1</td>
-                        <td>Practical</td>
-                        <td>1.0</td>
-                        <td>18.25</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-
-                    <!-- Summer 2022 -->
-                    <tr data-sem="1400-summer" data-cat="cs">
-                        <td>Summer 1400-1401</td>
-                        <td class="course-title-cell">Engineering Mathematics</td>
-                        <td>Theoretical</td>
-                        <td>3.0</td>
-                        <td>14.70</td>
-                        <td><span class="grade-pill grade-good">B (3.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-summer" data-cat="cs">
-                        <td>Summer 1400-1401</td>
-                        <td class="course-title-cell">Logic Circuits and Computer Architecture Lab</td>
-                        <td>Practical</td>
-                        <td>1.0</td>
-                        <td>20.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-summer" data-cat="gen">
-                        <td>Summer 1400-1401</td>
-                        <td class="course-title-cell">Sports 1</td>
-                        <td>Practical</td>
-                        <td>1.0</td>
-                        <td>17.00</td>
-                        <td><span class="grade-pill grade-verygood">A (3.9)</span></td>
-                    </tr>
-                    <tr data-sem="1400-summer" data-cat="cs">
-                        <td>Summer 1400-1401</td>
-                        <td class="course-title-cell">Internship (Industry Practicum)</td>
-                        <td>Practical</td>
-                        <td>1.0</td>
-                        <td>20.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1400-summer" data-cat="cs">
-                        <td>Summer 1400-1401</td>
-                        <td class="course-title-cell">Computer Workshop</td>
-                        <td>Practical</td>
-                        <td>1.0</td>
-                        <td>17.00</td>
-                        <td><span class="grade-pill grade-verygood">A (3.9)</span></td>
-                    </tr>
-
-                    <!-- Fall 2022 -->
-                    <tr data-sem="1401-fall" data-cat="gen">
-                        <td>Fall 1401-1402</td>
-                        <td class="course-title-cell">History of Islamic and Iranian Culture & Civilization</td>
-                        <td>Theoretical</td>
-                        <td>2.0</td>
-                        <td>18.00</td>
-                        <td><span class="grade-pill grade-excellent">A+ (4.0)</span></td>
-                    </tr>
-                    <tr data-sem="1401-fall" data-cat="gen">
-                        <td>Fall 1401-1402</td>
-                        <td class="course-title-cell">Familiarity with Sacred Defense</td>
-                        <td>Theoretical</td>
-                        <td>2.0</td>
-                        <td>17.50</td>
-                        <td><span class="grade-pill grade-verygood">A (3.9)</span></td>
-                    </tr>
+                    {%- endfor %}
                 </tbody>
             </table>
         </div>
@@ -1059,45 +837,27 @@ nav_order: 4
 </div>
 
 <script>
-function filterCourses(category, btn) {
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+let activeFilter = 'all';
 
-    const rows = document.querySelectorAll('#courseTable tbody tr');
-    rows.forEach(row => {
-        if (category === 'all') {
-            row.style.display = '';
-        } else if (category === 'ai') {
-            if (row.dataset.cat && row.dataset.cat.includes('ai')) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        } else {
-            if (row.dataset.sem === category) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        }
+function applyCourseFilters() {
+    const query = document.getElementById('courseSearch').value.toLowerCase();
+    document.querySelectorAll('#courseTable tbody tr').forEach(row => {
+        const inCategory = activeFilter === 'all'
+            || (activeFilter === 'ai' ? row.dataset.cat.split(' ').includes('ai') : row.dataset.sem === activeFilter);
+        const inSearch = row.querySelector('.course-title-cell').innerText.toLowerCase().includes(query);
+        row.style.display = inCategory && inSearch ? '' : 'none';
     });
 }
 
-function searchCourses() {
-    const input = document.getElementById('courseSearch');
-    const filter = input.value.toLowerCase();
-    const rows = document.querySelectorAll('#courseTable tbody tr');
-
-    rows.forEach(row => {
-        const title = row.querySelector('.course-title-cell').innerText.toLowerCase();
-        if (title.indexOf(filter) > -1) {
-            row.style.display = '';
-        } else {
-            row.style.display = 'none';
-        }
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyCourseFilters();
     });
-}
+});
+document.getElementById('courseSearch').addEventListener('input', applyCourseFilters);
 
 function togglePdfViewer(type) {
     const box = document.getElementById('pdfViewerContainer');

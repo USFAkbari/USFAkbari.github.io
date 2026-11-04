@@ -2,7 +2,7 @@
 layout: page
 title: Curriculum Vitae
 permalink: /cv/
-description: Academic CV of Yousef Akbari &bull; Prospective M.Sc. Candidate in Computer Science & Software Engineering.
+description: Academic CV of Yousef Akbari &bull; Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision).
 nav: true
 nav_order: 1
 ---
@@ -399,7 +399,7 @@ html[data-theme='dark'] .tag-accent {
         <div class="header-top">
             <div class="name-title">
                 <h1>Yousef Akbari</h1>
-                <div class="target-role">Prospective M.Sc. Candidate &bull; Computer Science / Software Engineering</div>
+                <div class="target-role">Prospective M.Sc. Candidate in Computer Science (MLOps and Systems for Computer Vision)</div>
             </div>
             <div class="header-actions">
                 <a class="btn-cv btn-cv-primary" href="{{ '/assets/pdf/Yousef_Akbari_Academic_CV.pdf' | relative_url }}" target="_blank">
@@ -439,20 +439,12 @@ html[data-theme='dark'] .tag-accent {
         </div>
         <div class="interests-grid">
             <div class="interest-card">
-                <strong>Applied AI & Computer Vision</strong>
-                <p>Image processing, object detection, and pattern recognition across real-world and scientific datasets.</p>
+                <strong>MLOps and Systems for Computer Vision</strong>
+                <p>Deployment, GPU inference serving, monitoring, and CI/CD for production vision models such as face and license plate recognition.</p>
             </div>
             <div class="interest-card">
-                <strong>Machine Learning Operations (MLOps)</strong>
-                <p>Bridging ML model development and production-grade deployment via automated pipelines, containerization, and CI/CD quality gates.</p>
-            </div>
-            <div class="interest-card">
-                <strong>Software Reliability & Release Engineering</strong>
-                <p>Empirical evaluation of deployment strategies (canary/blue-green), fault tolerance, and system observability under non-deterministic workloads.</p>
-            </div>
-            <div class="interest-card">
-                <strong>Cloud-Native Systems & Intelligent Automation</strong>
-                <p>Distributed containerized architectures and AI-driven decision-making in cluster orchestration.</p>
+                <strong>Cloud-Native and Reliable Systems</strong>
+                <p>Containerized, high-availability infrastructure, fault tolerance, and observability for multi-service workloads.</p>
             </div>
         </div>
     </section>
@@ -466,11 +458,14 @@ html[data-theme='dark'] .tag-accent {
         <div class="entry">
             <div class="entry-header">
                 <span class="entry-title">Bachelor of Engineering in Computer Engineering (Artificial Intelligence)</span>
-                <span class="entry-date">Sep 2016 – Sep 2021</span>
+                <span class="entry-date">Sep 2016 – Sep 2022</span>
             </div>
             <div class="entry-subtitle">Azad University, North Tehran Branch <span>&bull; Tehran, Iran</span></div>
             <div class="entry-description">
                 <strong>Relevant Coursework:</strong> Artificial Intelligence, Computer Vision, Image Processing, Data Structures & Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability & Statistics.
+            </div>
+            <div class="entry-description">
+                <strong>Average:</strong> last two years 16.54/20 (82.7%); cumulative 14.61/20 (73.0%).
             </div>
         </div>
     </section>
@@ -488,7 +483,6 @@ html[data-theme='dark'] .tag-accent {
                     <span class="tag tag-accent">Python</span>
                     <span class="tag tag-accent">Bash / Shell</span>
                     <span class="tag">JavaScript</span>
-                    <span class="tag">TypeScript</span>
                     <span class="tag">HTML / CSS</span>
                     <span class="tag">SQL</span>
                 </div>
@@ -499,7 +493,6 @@ html[data-theme='dark'] .tag-accent {
                     <span class="tag tag-accent">Docker</span>
                     <span class="tag tag-accent">Docker Compose</span>
                     <span class="tag tag-accent">CI/CD (GitLab / GitHub)</span>
-                    <span class="tag">Kubernetes (CKA prep)</span>
                     <span class="tag">Linux / Ubuntu Server</span>
                     <span class="tag">VMware ESXi</span>
                 </div>
@@ -557,7 +550,7 @@ html[data-theme='dark'] .tag-accent {
         <div class="entry">
             <div class="entry-header">
                 <span class="entry-title">HR Biometric Attendance & Telemetry System</span>
-                <span class="entry-date">2025 – Present</span>
+                <span class="entry-date">2025 – 2026</span>
             </div>
             <div class="entry-subtitle">Independent Engineering Project <span>&bull; Khademan Emam Zaman</span></div>
             <ul class="entry-list">
@@ -582,15 +575,29 @@ html[data-theme='dark'] .tag-accent {
 
         <div class="entry">
             <div class="entry-header">
+                <span class="entry-title">DevOps Engineer & Product Manager</span>
+                <span class="entry-date">Oct 2026 – Present</span>
+            </div>
+            <div class="entry-subtitle">Bina Ofogh Nazer (Titek) <span>&bull; Iran</span></div>
+            <ul class="entry-list">
+                <li>Deploy containerized face detection, face recognition, and license plate recognition services with Docker for an intelligent video surveillance (CCTV) product.</li>
+                <li>Maintain the GPU servers that run model inference, and handle monitoring and CI/CD for the production vision services.</li>
+                <li>Manage the intelligent video surveillance product; represented the company at the Petrofan exhibition, presenting the system to visitors.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
                 <span class="entry-title">Systems & DevOps Engineer</span>
-                <span class="entry-date">Jan 2025 – Present</span>
+                <span class="entry-date">Jan 2025 – Oct 2026</span>
             </div>
             <div class="entry-subtitle">Khademan Emam Zaman <span>&bull; Mashhad, Iran</span></div>
             <ul class="entry-list">
-                <li>Administered a multi-node VMware ESXi environment hosting ~10 production VMs for a nationally distributed platform serving <strong>100,000+ registered users</strong>.</li>
-                <li>Containerized 15+ production services using Docker, reducing deployment cycle times by ~20% and eliminating configuration drift.</li>
-                <li>Automated backup orchestration via Bash scripting and TrueNAS ZFS snapshots, recovering ~3–4 engineering hours/week.</li>
-                <li>Maintained 100% uptime over 6+ months for a FreePBX VoIP communications infrastructure.</li>
+                <li>Administered a multi-node VMware ESXi environment hosting approximately 10 production VMs for a nationally distributed platform serving <strong>100,000+ registered users</strong>.</li>
+                <li>Containerized 5+ production services with Docker, reducing deployment time by approximately 10% and limiting configuration drift.</li>
+                <li>Automated backup and maintenance workflows with Veeam and Bash, recovering approximately 3–4 hours per week and reducing manual errors.</li>
+                <li>Maintained zero-downtime operation for 6+ months on a FreePBX VoIP system supporting 20+ staff extensions.</li>
+                <li>Managed MikroTik networking (VLAN segmentation, firewall rules, DHCP, access control) and TrueNAS ZFS storage with automated snapshots for 1–10 TB of data.</li>
             </ul>
         </div>
 
@@ -601,9 +608,19 @@ html[data-theme='dark'] .tag-accent {
             </div>
             <div class="entry-subtitle">Part Software Group <span>&bull; Mashhad, Iran</span></div>
             <ul class="entry-list">
-                <li>Managed infrastructure operations for <strong>200+ virtual machines</strong> across dev, staging, QA, and production environments.</li>
-                <li>Standardized multi-environment Docker workflows, reducing deployment discrepancy across tiers.</li>
-                <li>Automated Linux fleet maintenance, security patching, and coordinated weekly application releases with engineering teams.</li>
+                <li>Managed <strong>200+ virtual machines</strong> across development, staging, QA, and production environments.</li>
+                <li>Standardized deployment workflows on the company's in-house Docker container platform (Kakado), and supported OS hardening, patching, monitoring, and weekly releases across 4+ environments.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">Mandatory Military Service</span>
+                <span class="entry-date">Jan 2023 – Apr 2024</span>
+            </div>
+            <div class="entry-subtitle">Islamic Republic of Iran Armed Forces <span>&bull; Iran</span></div>
+            <ul class="entry-list">
+                <li>Completed compulsory national service.</li>
             </ul>
         </div>
     </section>
@@ -651,8 +668,7 @@ html[data-theme='dark'] .tag-accent {
             </div>
             <ul class="entry-list">
                 <li><strong>Crash Course on Python</strong> &bull; Google / Coursera (Completed)</li>
-                <li><strong>Using Python to Interact with the OS</strong> &bull; Google / Coursera</li>
-                <li><strong>Kubernetes Administration (CKA Path)</strong> &bull; Self-study</li>
+                <li><strong>Using Python to Interact with the OS</strong> &bull; Google / Coursera (In progress)</li>
             </ul>
         </section>
 
@@ -663,8 +679,9 @@ html[data-theme='dark'] .tag-accent {
             </div>
             <ul class="entry-list">
                 <li><strong>Persian (Farsi):</strong> Native</li>
-                <li><strong>English:</strong> Professional working proficiency (IELTS in prep)</li>
+                <li><strong>English:</strong> IELTS Academic in preparation (test planned for early 2027)</li>
             </ul>
         </section>
     </div>
+
 </div>

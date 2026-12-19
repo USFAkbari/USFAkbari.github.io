@@ -214,8 +214,8 @@ html[data-theme='dark'] .p-tag-accent {
     </div>
     <div class="project-card-body">
       <ul>
-        <li><strong>High-Availability Cluster Operations:</strong> Maintained multi-node VMware ESXi production environments hosting ~10 production VMs serving over <strong>100,000 registered users</strong> with zero unplanned downtime.</li>
-        <li><strong>Containerization & Automation:</strong> Containerized 15+ production services using Docker Compose, automated backup pipelines via Bash and TrueNAS ZFS snapshots.</li>
+        <li><strong>High-Availability Cluster Operations:</strong> Maintained multi-node VMware ESXi production environments hosting ~10 production VMs serving over <strong>100,000 registered users</strong>.</li>
+        <li><strong>Containerization & Automation:</strong> Containerized 5+ production services using Docker Compose, automated backup pipelines via Bash and TrueNAS ZFS snapshots.</li>
         <li><strong>Telephony & Storage:</strong> Zero-downtime FreePBX VoIP communications and TrueNAS ZFS storage arrays (1–10 TB) with automated snapshot replication.</li>
       </ul>
     </div>

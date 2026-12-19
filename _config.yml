@@ -7,10 +7,10 @@ first_name: Yousef
 middle_name: 
 last_name: Akbari
 contact_note: >
-  Prospective M.Sc. Candidate in Computer Science / Software Engineering.
-  Currently based in Mashhad, Iran. Open to research opportunities.
+  DevOps Engineer based in Mashhad, Iran.
+  Open to relocation.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Systems and DevOps Engineer with 2+ years experience in VMware ESXi, Docker containerization, TrueNAS ZFS storage, and FreePBX VoIP systems.
+  DevOps Engineer with 2.5+ years experience in VMware ESXi, Docker containerization, TrueNAS ZFS storage, and FreePBX VoIP systems.
   Bachelor's in Computer Engineering (AI) from Azad University, North Tehran Branch.
   Research interests in Applied AI/Computer Vision, MLOps, Cloud-Native Systems Architecture, and Software Reliability.
 footer_text: >
@@ -112,7 +112,7 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
 og_image: # The site-wide (default for all links) Open Graph preview image
 

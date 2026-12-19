@@ -3,7 +3,7 @@ layout: page
 title: Transcripts
 permalink: /transcripts/
 description: Academic transcripts, GPA conversions (WES, OMSAS, UBC/SFU), and coursework breakdown of Yousef Akbari (B.Sc. Computer Engineering - AI).
-nav: true
+nav: false
 nav_order: 4
 ---
 

@@ -2,7 +2,7 @@
 layout: page
 title: about
 permalink: /
-description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Candidate in Computer Science & Software Engineering.
+description: Academic portfolio & CV of Yousef Akbari • DevOps Engineer with VMware ESXi, Docker, Linux.
 ---
 
 <style>
@@ -110,6 +110,12 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
   margin: 1.25rem 0 2rem;
   padding-bottom: 4px;
   -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 650px) {
+  .hero-actions {
+    flex-wrap: wrap;
+  }
 }
 
 .hero-btn {
@@ -273,9 +279,9 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 <div class="about-hero-container">
   <div class="about-hero-info">
     <h1 class="about-hero-name">Yousef Akbari</h1>
-    <div class="about-hero-role">Prospective M.Sc. Candidate &bull; Computer Science / Software Engineering</div>
+    <div class="about-hero-role">DevOps Engineer &bull; Open to relocation</div>
     <div class="about-hero-summary">
-      Computer Engineering graduate (Artificial Intelligence major) and active Systems &amp; DevOps Engineer with 2+ years hands-on experience in container orchestration (Docker), enterprise virtualization (VMware ESXi), storage resilience (TrueNAS ZFS), and automated operational pipelines. Preparing for M.Sc. graduate research positions (Fall 2027).
+      DevOps engineer with 2.5+ years of production experience running VMware ESXi, Docker, and Linux infrastructure for a platform with 100,000+ registered users. Currently deploying face and license plate recognition services on GPU servers.
     </div>
     <div class="about-contact-grid">
       <span class="about-contact-item"><i class="fa-solid fa-location-dot"></i> Mashhad, Iran</span>
@@ -291,8 +297,7 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 
 <!-- Quick Navigation Action Buttons -->
 <div class="hero-actions">
-  <a href="/cv/" class="hero-btn hero-btn-primary"><i class="fa-solid fa-address-card"></i> View Full Academic CV</a>
-  <a href="/transcripts/" class="hero-btn hero-btn-outline"><i class="fa-solid fa-graduation-cap"></i> View Transcripts &amp; GPA</a>
+  <a href="/cv/" class="hero-btn hero-btn-primary"><i class="fa-solid fa-address-card"></i> View Full CV</a>
   <a href="/assets/pdf/Yousef_Akbari_Academic_CV.pdf" target="_blank" class="hero-btn hero-btn-outline"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
   <a href="/projects/" class="hero-btn hero-btn-outline"><i class="fa-solid fa-diagram-project"></i> Featured Projects</a>
   <a href="mailto:usfakbari@gmail.com" class="hero-btn hero-btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Directly</a>
@@ -332,7 +337,7 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
 <div class="bg-feature-box">
   <ul>
     <li>
-      <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (2016–2021).
+      <strong>Education:</strong> Bachelor of Engineering in Computer Engineering (Artificial Intelligence), <em>Azad University, North Tehran Branch</em> (2016–2022).
     </li>
     <li>
       <strong>Core Academic Coursework:</strong> Artificial Intelligence, Computer Vision, Image Processing, Data Structures &amp; Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability &amp; Statistics.
@@ -340,7 +345,8 @@ description: Academic portfolio & CV of Yousef Akbari • Prospective M.Sc. Cand
     <li>
       <strong>Systems Engineering in Production:</strong>
       <ul>
-        <li><em>Khademan Emam Zaman (shamim313.com):</em> Administered multi-node VMware ESXi hosting ~10 production VMs serving <strong>100,000+ registered users</strong>, automated TrueNAS ZFS snapshots, and containerized 15+ production services.</li>
+        <li><em>Bina Ofogh Nazer (Titek):</em> Deploying containerized face and license plate recognition services on GPU servers.</li>
+        <li><em>Khademan Emam Zaman (shamim313.com):</em> Administered multi-node VMware ESXi hosting ~10 production VMs serving <strong>100,000+ registered users</strong>, automated TrueNAS ZFS snapshots, and containerized 5+ production services.</li>
         <li><em>Part Software Group:</em> Managed infrastructure operations for <strong>200+ virtual machines</strong> across 4 lifecycle environments.</li>
       </ul>
     </li>

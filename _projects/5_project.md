@@ -12,7 +12,7 @@ related_publications: false
 Administered and automated production VMware ESXi hypervisors, containerized microservices, and network infrastructure at Khademan Emam Zaman (shamim313.com) and Part Software Group.
 
 ### Key Contributions & Achievements
-- **High-Availability Cluster Operations:** Maintained multi-node VMware ESXi production environments hosting ~10 production VMs serving over **100,000 registered users** with zero unplanned downtime.
+- **High-Availability Cluster Operations:** Maintained multi-node VMware ESXi production environments hosting ~10 production VMs serving over **100,000 registered users**.
 - **Docker Containerization:** Containerized 5+ core backend services, standardizing environments and reducing release deployment times by approximately 10%.
 - **Disaster Recovery & Automation:** Implemented automated snapshot and backup pipelines with Veeam and Bash scripting, saving 3–4 engineer hours weekly and mitigating configuration drift.
 - **VoIP Telephony:** Maintained zero-downtime operation for 6+ months on enterprise FreePBX VoIP telephony supporting 20+ staff extensions.

@@ -8,8 +8,8 @@ category: Applied AI
 related_publications: false
 ---
 
-### Research & Thesis Overview
-Bachelor's Internship & Research Project completed at Azad University, North Tehran Branch (2020–2021).
+### Overview
+Course project completed at Azad University, North Tehran Branch (2020–2021).
 
 Designed and implemented an automated computer vision pipeline for detecting, segmenting, and classifying celestial bodies and planets in scientific astronomical imagery obtained from NASA and ESA public archives.
 

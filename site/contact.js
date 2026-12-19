@@ -10,16 +10,22 @@ function validateContact(fields) {
   return bad;
 }
 
-let pending = null;
+const pending = new Map(); // One request per identical message.
+const draft = {};
 
 function sendContact(fields, { endpoint, fetch }) {
   if (!endpoint) return Promise.resolve(false);
-  pending ||= fetch(endpoint, { method: 'POST', body: new URLSearchParams({ ...fields, type: 'message' }) })
-    .then((response) => response.json())
-    .then((result) => result.ok === true)
-    .catch(() => false)
-    .finally(() => { pending = null; });
-  return pending;
+  const body = new URLSearchParams({ ...fields, type: 'message' });
+  const key = body.toString();
+  if (!pending.has(key)) {
+    const request = fetch(endpoint, { method: 'POST', body, signal: AbortSignal.timeout(20000) })
+      .then((response) => response.json())
+      .then((result) => result.ok === true)
+      .catch(() => false)
+      .finally(() => pending.delete(key));
+    pending.set(key, request);
+  }
+  return pending.get(key);
 }
 
 const CONTACT_FORM = `
@@ -40,6 +46,9 @@ function openContact(source) {
   openSheet('Contact', CONTACT_FORM);
   const form = document.getElementById('contactForm');
   form.addEventListener('submit', submitContact);
+  // Closing the sheet rebuilds the form, so keep what the visitor typed.
+  for (const [name, value] of Object.entries(draft)) form.elements[name].value = value;
+  form.addEventListener('input', (event) => { draft[event.target.name] = event.target.value; });
   form.elements.name.focus({ preventScroll: true });
 }
 
@@ -64,6 +73,7 @@ async function submitContact(event) {
   button.disabled = false;
   if (sent) {
     form.reset();
+    for (const name in draft) delete draft[name];
     status.textContent = 'Message sent. Thank you.';
   } else {
     status.textContent = 'Could not send. Email usfakbari@gmail.com instead.';

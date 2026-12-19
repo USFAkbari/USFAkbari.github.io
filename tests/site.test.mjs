@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
 
 const html = readFileSync('site/index.html', 'utf8');
 
@@ -17,5 +18,16 @@ test('every local asset exists', () => {
 
 test('old urls redirect to the new views', () => {
   const page = readFileSync('site/404.html', 'utf8');
-  for (const route of ['cv', 'projects', 'repositories', 'transcripts']) assert.ok(page.includes(route), route);
+  const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const target = (pathname) => {
+    let to;
+    vm.runInNewContext(script, { location: { pathname, replace: (url) => { to = url; } } });
+    return to;
+  };
+  assert.equal(target('/cv/'), '/#/cv');
+  assert.equal(target('/projects/1_project/'), '/#/projects');
+  assert.equal(target('/repositories'), '/#/repositories');
+  assert.equal(target('/transcripts/'), '/#/transcripts');
+  assert.equal(target('/news/announcement_1/'), '/#/updates');
+  assert.equal(target('/nothing/'), '/');
 });

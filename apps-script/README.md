@@ -8,3 +8,5 @@ Each press of a contact button adds a row to the `Clicks` tab.
 3. Approve the permissions and copy the URL ending in `/exec`.
 4. Put that URL in `CONTACT_ENDPOINT` in `site/contact.js`.
 5. After any code change: **Deploy > Manage deployments > New version**.
+
+The web app URL is public, so it accepts at most 20 messages and 200 clicks per hour.

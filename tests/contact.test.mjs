@@ -33,3 +33,10 @@ test('sends once on a double click', async () => {
   assert.ok(bodies[0] instanceof URLSearchParams);
   assert.equal(bodies[0].get('type'), 'message');
 });
+
+test('a different message is not swallowed by one still in flight', async () => {
+  const sent = [];
+  const fetch = async (url, init) => { sent.push(init.body.get('message')); assert.ok(init.signal); return { json: async () => ({ ok: true }) }; };
+  await Promise.all([sendContact(fields, { endpoint: 'x', fetch }), sendContact({ ...fields, message: 'second' }, { endpoint: 'x', fetch })]);
+  assert.deepEqual(sent, ['hi', 'second']);
+});

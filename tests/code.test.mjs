@@ -6,7 +6,10 @@ import vm from 'node:vm';
 function load({ mailFails = false } = {}) {
   const sheets = {};
   const mails = [];
+  const cache = {};
   const ctx = {
+    CacheService: { getScriptCache: () => ({ get: (k) => cache[k] ?? null, put: (k, v) => { cache[k] = v; } }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     SpreadsheetApp: {
       getActiveSpreadsheet: () => ({
         getSheetByName: (n) => sheets[n] && { appendRow: (r) => sheets[n].push(r) },
@@ -84,4 +87,20 @@ test('logs a click without mail', () => {
   assert.equal(post({ type: 'click', source: 'hero' }).ok, true);
   assert.equal(rows('Clicks')[0][1], 'hero');
   assert.equal(mails.length, 0);
+});
+
+test('limits messages and clicks per hour', () => {
+  const { post, rows } = load();
+  for (let i = 0; i < 25; i++) post(msg);
+  for (let i = 0; i < 210; i++) post({ type: 'click', source: 'hero' });
+  assert.equal(rows('Messages').length, 20);
+  assert.equal(rows('Clicks').length, 200);
+  assert.equal(post(msg).ok, false);
+});
+
+test('lets the owner reply to the sender', () => {
+  const { post, mails } = load();
+  post(msg);
+  assert.equal(mails[0].replyTo, 'a@b.co');
+  assert.equal(post({ ...msg, email: 'nonsense' }).ok, false);
 });

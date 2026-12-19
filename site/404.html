@@ -6,7 +6,8 @@
     <title>Page moved — Yousef Akbari</title>
     <script>
       const route = location.pathname.split('/')[1];
-      location.replace(['cv', 'projects', 'repositories', 'transcripts'].includes(route) ? '/#/' + route : '/');
+      const views = { cv: 'cv', projects: 'projects', repositories: 'repositories', transcripts: 'transcripts', news: 'updates' };
+      location.replace(Object.hasOwn(views, route) ? '/#/' + views[route] : '/');
     </script>
   </head>
   <body>

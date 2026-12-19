@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yousef Akbari — DevOps Engineer</title>
+  <meta name="description" content="Yousef Akbari: DevOps engineer with 2.5+ years running VMware ESXi, Docker, Linux, and GPU vision inference. Neutral dark-gray Hardware RGB design concept." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b' stroke='%233f3f46' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23e5484d'/%3E%3Ccircle cx='32' cy='18' r='4' fill='%2330a46c'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%233e63dd'/%3E%3Ctext x='32' y='46' text-anchor='middle' fill='%23f4f4f5' font-family='system-ui,sans-serif' font-size='22' font-weight='700'%3EYA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM — Neutral Matte Gray & White + Precision Hardware RGB Triad
+       92% pure neutral zinc gray / white; R, G, B strictly as calibrated signals
+       ========================================================================= */
+    :root {
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --max-w: 1120px;
+      --nav-h: 56px;
+      --r-panel: 12px;
+      --r-ctrl: 8px;
+      --r-chip: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Primary: Matte Dark Gray (zero blue-navy tint) */
+      color-scheme: dark;
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-raised: #1f1f23;
+      --surface-hover: #232328;
+      --line: #27272a;
+      --line-strong: #3f3f46;
+      --ink: #f4f4f5;
+      --ink-2: #a1a1aa;
+      --ink-3: #71717a;
+
+      --nav-bg: rgba(17, 17, 19, 0.88);
+      --drawer-bg: #141416;
+      --scrim: rgba(0, 0, 0, 0.68);
+
+      /* Precision Hardware RGB Triad (solid LED/fill + AA+ text-safe dark tints) */
+      --rgb-r: #e5484d;
+      --rgb-g: #30a46c;
+      --rgb-b: #3e63dd;
+      --rgb-r-text: #ff7a7d;
+      --rgb-g-text: #46c48a;
+      --rgb-b-text: #7fa0ff;
+      --rgb-r-soft: rgba(229, 72, 77, 0.14);
+      --rgb-g-soft: rgba(48, 164, 108, 0.14);
+      --rgb-b-soft: rgba(62, 99, 221, 0.18);
+      --rgb-r-line: rgba(229, 72, 77, 0.36);
+      --rgb-g-line: rgba(48, 164, 108, 0.36);
+      --rgb-b-line: rgba(127, 160, 255, 0.38);
+
+      --btn-primary-bg: #f4f4f5;
+      --btn-primary-ink: #111113;
+      --btn-primary-hover: #ffffff;
+    }
+
+    /* Crisp White & Gray Light Toggle */
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-raised: #f4f4f5;
+      --surface-hover: #ececef;
+      --line: #e4e4e7;
+      --line-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-2: #52525b;
+      --ink-3: #71717a;
+
+      --nav-bg: rgba(250, 250, 250, 0.90);
+      --drawer-bg: #ffffff;
+      --scrim: rgba(9, 9, 11, 0.36);
+
+      --rgb-r: #dc2626;
+      --rgb-g: #16a34a;
+      --rgb-b: #2563eb;
+      --rgb-r-text: #b91c1c;
+      --rgb-g-text: #15803d;
+      --rgb-b-text: #1d4ed8;
+      --rgb-r-soft: rgba(220, 38, 38, 0.08);
+      --rgb-g-soft: rgba(22, 163, 74, 0.09);
+      --rgb-b-soft: rgba(37, 99, 235, 0.09);
+      --rgb-r-line: rgba(220, 38, 38, 0.28);
+      --rgb-g-line: rgba(22, 163, 74, 0.28);
+      --rgb-b-line: rgba(37, 99, 235, 0.30);
+
+      --btn-primary-bg: #09090b;
+      --btn-primary-ink: #fafafa;
+      --btn-primary-hover: #27272a;
+    }
+
+    /* =========================================================================
+       RESET & BASE
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      letter-spacing: -0.011em;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 220ms var(--ease), color 200ms var(--ease);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
+    svg.icon { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: -0.15em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--rgb-b); outline-offset: 2px; border-radius: 6px; }
+
+    /* One-time calibrated RGB hairline sweep on initial load */
+    .calibration-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 150;
+      background: linear-gradient(90deg, var(--rgb-r) 0%, var(--rgb-r) 33.3%, var(--rgb-g) 33.3%, var(--rgb-g) 66.6%, var(--rgb-b) 66.6%, var(--rgb-b) 100%);
+      transform-origin: left center;
+      animation: calibrateSweep 900ms var(--ease) forwards;
+      pointer-events: none;
+    }
+    @keyframes calibrateSweep {
+      0% { transform: scaleX(0); opacity: 1; }
+      55% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0.28; }
+    }
+
+    /* Tiny hardware LED status dot */
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .led-r { background: var(--rgb-r); }
+    .led-g { background: var(--rgb-g); }
+    .led-b { background: var(--rgb-b); }
+    .led-n { background: var(--ink-3); }
+
+    /* =========================================================================
+       TOP BAR (Open flat full-width rule, crisp translucent surface)
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 4px 0;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .rgb-triad {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .rgb-triad .led { width: 5.5px; height: 5.5px; }
+
+    .nav-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-indicator {
+      position: absolute;
+      bottom: -11px;
+      left: 0;
+      height: 2px;
+      background: var(--ink);
+      pointer-events: none;
+      will-change: transform, width;
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      border-radius: var(--r-ctrl);
+      white-space: nowrap;
+      transition: color 140ms ease, transform 80ms ease-out;
+    }
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.is-active { color: var(--ink); font-weight: 600; }
+    .nav-btn:active { transform: scale(0.97); }
+
+    .nav-tools { display: flex; align-items: center; gap: 6px; }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 9px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, transform 80ms ease-out;
+    }
+    .tool-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .tool-btn:active { transform: scale(0.96); }
+
+    /* Single active theme icon */
+    .theme-btn .icon-sun { display: none; }
+    .theme-btn .icon-moon { display: inline-block; }
+    html[data-theme="dark"] .theme-btn .icon-sun { display: inline-block; }
+    html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+    .menu-toggle { display: none; }
+
+    .mobile-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      background: var(--scrim);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease);
+    }
+    .mobile-scrim.is-open { opacity: 1; pointer-events: auto; }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 58px;
+      left: 0;
+      right: 0;
+      z-index: 110;
+      background: var(--drawer-bg);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 12px 20px 18px;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 200ms var(--ease);
+    }
+    .mobile-drawer.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-link {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 11px 8px;
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .mobile-link:last-child { border-bottom: 0; }
+    .mobile-link.is-active { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       STAGE & OPEN SWISS LEDGER BANDS
+       ========================================================================= */
+    .stage {
+      transform-origin: top center;
+      transition: transform 300ms var(--ease), opacity 240ms var(--ease);
+    }
+    .stage.is-recessed { transform: scale(0.985); opacity: 0.72; }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .view { display: none; }
+    .view.is-active { display: block; }
+
+    .band {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .band:last-child { border-bottom: 0; }
+
+    .band-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .band-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .band-head p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      max-width: 64ch;
+    }
+
+    .page-head {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+    .page-head p {
+      margin: 10px 0 0;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+      max-width: 66ch;
+      line-height: 1.56;
+    }
+
+    /* =========================================================================
+       BUTTONS, TAGS & LINKS
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--r-ctrl);
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease-out;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--ink-3); }
+    .btn:active { transform: scale(0.975); }
+    .btn-sm { height: 32px; padding: 0 11px; font-size: 0.8rem; }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
+      font-weight: 560;
+    }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
+    .btn-blue {
+      background: var(--rgb-b);
+      color: #ffffff;
+      border-color: var(--rgb-b);
+      font-weight: 560;
+    }
+    .btn-blue:hover { filter: brightness(1.08); }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--rgb-b-text);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      transition: text-decoration-color 140ms ease;
+    }
+    .text-link:hover { text-decoration-color: currentColor; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--r-chip);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .tag-r { color: var(--rgb-r-text); background: var(--rgb-r-soft); border-color: var(--rgb-r-line); }
+    .tag-g { color: var(--rgb-g-text); background: var(--rgb-g-soft); border-color: var(--rgb-g-line); }
+    .tag-b { color: var(--rgb-b-text); background: var(--rgb-b-soft); border-color: var(--rgb-b-line); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* =========================================================================
+       HOME — HERO, SPEC LEDGER, FOCUS GRID, HIGHLIGHTS, UPDATES
+       ========================================================================= */
+    .hero {
+      padding: 60px 0 52px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) 232px;
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1.0;
+    }
+    .hero-role {
+      margin: 14px 0 18px;
+      font-size: 1.15rem;
+      font-weight: 450;
+      color: var(--ink-2);
+      letter-spacing: -0.015em;
+    }
+    .hero-copy {
+      margin: 0 0 26px;
+      max-width: 60ch;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+    .meta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: color 140ms ease;
+    }
+    .meta-link:hover { color: var(--ink); }
+
+    /* One calibrated hero entrance (only animated arrival on site) */
+    .hero-enter {
+      animation: heroCalibrate 480ms var(--ease) both;
+    }
+    .hero-enter-2 { animation-delay: 80ms; }
+    @keyframes heroCalibrate {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .portrait-col { display: flex; flex-direction: column; gap: 10px; }
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1.04;
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: contrast(1.04);
+    }
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .availability {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      padding-top: 2px;
+    }
+    .availability-row { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Open Spec Ledger (no boxes — horizontal strip with 1px vertical rules) */
+    .spec-ledger {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-cell {
+      padding: 24px 18px 24px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      background: transparent;
+      border-top: 0;
+      border-bottom: 0;
+      border-left: 0;
+    }
+    .spec-cell:first-child { padding-left: 0; }
+    .spec-cell:last-child { border-right: 0; padding-right: 0; }
+    button.spec-cell { cursor: pointer; transition: background-color 140ms ease; }
+    button.spec-cell:hover .spec-val { color: var(--rgb-b-text); }
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.2;
+      transition: color 140ms ease;
+    }
+    .spec-label { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+    .spec-note { font-size: 0.74rem; color: var(--ink-3); }
+
+    /* Open 4-col Research Focus Ledger */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .focus-cell {
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      padding: 24px 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .focus-cell:first-child { padding-left: 0; }
+    .focus-cell:last-child { border-right: 0; padding-right: 0; }
+    .focus-cell:hover { background: color-mix(in srgb, var(--surface) 65%, transparent); }
+    .focus-head { display: flex; align-items: center; gap: 8px; }
+    .focus-cell h3 { margin: 0; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.02em; }
+    .focus-cell p { margin: 0; font-size: 0.86rem; line-height: 1.56; color: var(--ink-2); }
+    .focus-cta { margin-top: auto; font-size: 0.8rem; color: var(--ink-3); font-weight: 500; }
+    .focus-cell:hover .focus-cta { color: var(--ink); }
+
+    /* Highlights 2-col split separated by 1px hairline */
+    .split-ledger {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 0;
+    }
+    .split-col-l { padding-right: 40px; border-right: 1px solid var(--line); }
+    .split-col-r { padding-left: 40px; }
+    .sub-h { margin: 0 0 14px; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; }
+    .prod-row {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .prod-row:first-of-type { border-top: 0; padding-top: 0; }
+    .prod-row strong { display: block; font-size: 0.94rem; font-weight: 600; margin-bottom: 4px; }
+    .prod-row p { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.58; max-width: 60ch; }
+
+    /* Updates index rows */
+    .row-ledger { border-top: 1px solid var(--line); }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .ledger-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3); }
+    .ledger-text { margin: 0; font-size: 0.9rem; color: var(--ink-2); line-height: 1.58; max-width: 70ch; }
+
+    /* =========================================================================
+       CV VIEW (Flat Swiss Ledger)
+       ========================================================================= */
+    .cv-section {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 32px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cv-section:last-child { border-bottom: 0; }
+    .cv-sec-label { margin: 0; font-size: 0.92rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+    .cv-entry {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .cv-entry:first-child { border-top: 0; padding-top: 0; }
+    .cv-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .cv-entry h3 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; }
+    .cv-org { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 10px; }
+    .cv-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); white-space: nowrap; }
+    .cv-bullets {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink-2);
+      max-width: 72ch;
+    }
+    .cv-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 36px; }
+    .cv-sub h4 { margin: 0 0 8px; font-size: 0.92rem; font-weight: 600; }
+    .cv-sub p { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.56; }
+
+    /* =========================================================================
+       SEGMENTED FILTER BAR (spring sliding underline/pill)
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .segmented {
+      position: relative;
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--r-ctrl);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .segmented::-webkit-scrollbar { display: none; }
+    .seg-indicator {
+      position: absolute;
+      top: 3px;
+      left: 0;
+      height: calc(100% - 6px);
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line-strong);
+      pointer-events: none;
+      will-change: transform, width;
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: color 140ms ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active { color: var(--ink); font-weight: 600; }
+
+    .search-wrap { position: relative; display: inline-flex; align-items: center; }
+    .search-wrap svg { position: absolute; left: 11px; color: var(--ink-3); pointer-events: none; }
+    .search-input {
+      height: 36px;
+      min-width: 248px;
+      padding: 0 12px 0 33px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+    .search-input:focus { border-color: var(--rgb-b); }
+
+    /* =========================================================================
+       PROJECTS & REPOSITORIES (Flat matte hardware planes, no drop shadows)
+       ========================================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding-bottom: 48px;
+    }
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .proj-card:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+    .proj-art {
+      height: 148px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+    }
+    .proj-art svg { width: 100%; max-height: 118px; }
+    .proj-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .proj-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .proj-domain { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--ink-2); font-weight: 500; }
+    .proj-body h3 { margin: 0; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.28; }
+    .proj-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      line-height: 1.54;
+      color: var(--ink-2);
+    }
+    .proj-list strong { color: var(--ink); font-weight: 560; }
+    .proj-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 48px;
+    }
+    .repo-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 160ms ease;
+    }
+    .repo-card:hover { border-color: var(--line-strong); }
+    .repo-name { margin: 0; font-family: var(--font-mono); font-size: 0.96rem; font-weight: 600; letter-spacing: -0.02em; }
+    .repo-name a:hover { color: var(--rgb-b-text); }
+    .repo-copy { margin: 0; font-size: 0.85rem; line-height: 1.54; color: var(--ink-2); }
+    .repo-copy strong { color: var(--ink); font-weight: 560; }
+
+    /* =========================================================================
+       TRANSCRIPTS — OPEN KPI STRIP, SVG CHART, MATRIX, 29 COURSES
+       ========================================================================= */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .kpi-cell {
+      padding: 26px 20px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-cell:first-child { padding-left: 0; }
+    .kpi-cell:last-child { border-right: 0; padding-right: 0; }
+    .kpi-label { font-size: 0.8rem; color: var(--ink-2); }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+    .kpi-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.76rem; color: var(--ink-3); }
+
+    .chart-shell { position: relative; width: 100%; height: 256px; }
+    .chart-shell svg { width: 100%; height: 100%; }
+    .chart-tip {
+      position: absolute;
+      pointer-events: none;
+      padding: 8px 11px;
+      border-radius: var(--r-ctrl);
+      background: var(--surface-raised);
+      border: 1px solid var(--line-strong);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 120ms ease;
+      white-space: nowrap;
+      z-index: 4;
+    }
+    .chart-tip.is-on { opacity: 1; }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .matrix-tile {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+    }
+    .matrix-tile h4 { margin: 0 0 8px; font-size: 0.78rem; font-weight: 500; color: var(--ink-2); min-height: 2.3em; }
+    .matrix-num { font-family: var(--font-mono); font-size: 1.18rem; font-weight: 600; letter-spacing: -0.02em; }
+    .matrix-cum { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin: 3px 0 10px; }
+    .bar-track { height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 10px; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.75rem; font-weight: 560; color: var(--ink-3); background: var(--bg); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-hover); }
+    td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-card h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .dl-card p { margin: 0; font-size: 0.86rem; color: var(--ink-2); line-height: 1.54; }
+    .dl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+    /* =========================================================================
+       INTERRUPTIBLE DRAGGABLE PHYSICS SHEET (Project Architecture / PDF)
+       ========================================================================= */
+    .sheet-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--scrim);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease);
+    }
+    .sheet-scrim.is-open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 210;
+      width: min(820px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--drawer-bg);
+      border: 1px solid var(--line-strong);
+      border-bottom: 0;
+      border-radius: 18px 18px 0 0;
+      transform: translate3d(-50%, 105%, 0);
+      pointer-events: none;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .sheet.is-open { pointer-events: auto; }
+    .sheet-handle {
+      padding: 10px 24px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet-handle:active { cursor: grabbing; }
+    .grabber { width: 38px; height: 4px; border-radius: 99px; background: var(--line-strong); }
+    .sheet-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .sheet-body { padding: 24px 28px 34px; overflow-y: auto; }
+    .sheet-body h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+    .sheet-art {
+      margin: 16px 0 4px;
+      padding: 18px;
+      border-radius: var(--r-panel);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+    }
+    .sheet-art svg { width: 100%; max-height: 145px; }
+    .sheet-block { margin-top: 22px; }
+    .sheet-block h4 { margin: 0 0 8px; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+    .sheet-block p, .sheet-block li { font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); max-width: 72ch; }
+    .sheet-block ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* =========================================================================
+       COMMAND PALETTE (flat dark-gray modal, zero horizontal overflow)
+       ========================================================================= */
+    .cmd-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 240;
+      background: var(--scrim);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 11vh 16px 24px;
+    }
+    .cmd-scrim.is-open { display: flex; }
+    .cmd-box {
+      width: min(600px, 100%);
+      background: var(--drawer-bg);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-panel);
+      overflow: hidden;
+    }
+    .cmd-head { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+    .cmd-input { flex: 1; border: 0; background: transparent; color: var(--ink); font-size: 0.95rem; outline: none; min-width: 0; }
+    .cmd-list { max-height: 52vh; overflow-y: auto; overflow-x: hidden; padding: 6px; }
+    .cmd-group { padding: 8px 10px 4px; font-size: 0.72rem; font-weight: 600; color: var(--ink-3); }
+    .cmd-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: var(--r-ctrl);
+      text-align: left;
+      cursor: pointer;
+    }
+    .cmd-item:hover { background: var(--surface-raised); }
+    .cmd-title { font-size: 0.87rem; font-weight: 500; color: var(--ink); }
+    .cmd-sub { font-size: 0.75rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Toast, Back to Top, Footer */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      z-index: 300;
+      padding: 9px 14px;
+      border-radius: var(--r-ctrl);
+      background: var(--surface-raised);
+      border: 1px solid var(--line-strong);
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 200ms var(--ease);
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+    .back-top.is-visible { opacity: 1; pointer-events: auto; }
+
+    footer.site-footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 24px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-3);
+    }
+    footer.site-footer a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    footer.site-footer a:hover { color: var(--ink); }
+
+    /* =========================================================================
+       RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 1020px) {
+      .spec-ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .spec-cell:nth-child(3n) { border-right: 0; }
+      .spec-cell:nth-child(n+4) { border-top: 1px solid var(--line); }
+      .spec-cell:nth-child(4) { padding-left: 0; }
+      .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .focus-cell:nth-child(2n) { border-right: 0; }
+      .focus-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .focus-cell:nth-child(3) { padding-left: 0; }
+      .matrix-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(2n) { border-right: 0; }
+      .kpi-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .kpi-cell:nth-child(3) { padding-left: 0; }
+    }
+    @media (max-width: 840px) {
+      .nav-group, .kbd-text { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-scrim, .mobile-drawer { display: flex; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 36px; }
+      .portrait-col { order: -1; max-width: 210px; }
+      .split-ledger { grid-template-columns: 1fr; gap: 32px; }
+      .split-col-l { padding-right: 0; border-right: 0; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+      .split-col-r { padding-left: 0; }
+      .cv-section { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+      .cv-2col, .projects-grid, .repos-grid, .dl-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      main, .topbar-inner, footer.site-footer { padding-left: 16px; padding-right: 16px; }
+      .spec-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-cell { border-right: 0; padding: 16px 12px 16px 0; border-top: 1px solid var(--line); }
+      .spec-cell:nth-child(-n+2) { border-top: 0; }
+      .spec-cell:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+      .focus-grid { grid-template-columns: 1fr; }
+      .focus-cell { border-right: 0; padding: 20px 0 !important; border-top: 1px solid var(--line); }
+      .focus-cell:first-child { border-top: 0; }
+      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
+      .kpi-cell { padding: 18px 12px 18px 0; }
+      .kpi-cell:nth-child(even) { padding-left: 14px; padding-right: 0; }
+      .kpi-val { font-size: 1.5rem; }
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-wrap, .search-input { width: 100%; min-width: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .calibration-bar, .hero-enter, .hero-enter-2 { animation: none; }
+      .calibration-bar { opacity: 0.28; transform: none; }
+      .stage, .sheet, .mobile-drawer, .btn { transition: opacity 160ms ease !important; }
+    }
+    @media print {
+      .topbar, .calibration-bar, .back-top, .toast, .filter-bar, footer.site-footer, .btn { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main { padding: 0 !important; max-width: none !important; }
+      .proj-card, .repo-card, .table-wrap, .matrix-tile, .dl-card { border-color: #d4d4d8 !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="calibration-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-route="about" aria-label="Yousef Akbari">
+        <span class="rgb-triad" aria-hidden="true"><span class="led led-r"></span><span class="led led-g"></span><span class="led led-b"></span></span>
+        <span>Yousef Akbari</span>
+      </button>
+
+      <nav class="nav-group" id="navGroup" role="tablist" aria-label="Primary navigation">
+        <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+        <button class="nav-btn is-active" role="tab" aria-selected="true" data-route="about">About</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-route="cv">CV</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-route="projects">Projects</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-route="repositories">Repositories</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-route="transcripts">Transcripts</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-route="updates">Updates</button>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="tool-btn" id="cmdOpenBtn" aria-label="Open quick search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="kbd-text mono" style="font-size:0.7rem;color:var(--ink-3)">⌘K</span>
+        </button>
+        <button class="tool-btn theme-btn" id="themeBtn" aria-label="Switch color theme" title="Toggle dark and light gray mode">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button class="tool-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <button class="mobile-link is-active" data-route="about">About</button>
+    <button class="mobile-link" data-route="cv">Curriculum Vitae</button>
+    <button class="mobile-link" data-route="projects">Featured Projects</button>
+    <button class="mobile-link" data-route="repositories">Repositories</button>
+    <button class="mobile-link" data-route="transcripts">Transcripts</button>
+    <button class="mobile-link" data-route="updates">Updates</button>
+  </div>
+
+  <div class="stage" id="appStage">
+    <main>
+      <!-- ======================== 1. ABOUT ======================== -->
+      <section class="view is-active" id="view-about" aria-label="About Yousef Akbari">
+        <div class="hero">
+          <div class="hero-enter">
+            <h1 class="hero-h1">Yousef Akbari</h1>
+            <p class="hero-role">DevOps engineer and product manager</p>
+            <p class="hero-copy">
+              DevOps engineer with 2.5+ years of production experience running VMware ESXi, Docker, and Linux infrastructure for a platform with 100,000+ registered users. Currently deploying face and license plate recognition services on GPU servers.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-route="cv">View full CV</button>
+              <a class="btn" href="assets/pdf/Yousef_Akbari_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+              <button class="btn" data-route="projects">Featured projects</button>
+              <a class="btn" href="mailto:usfakbari@gmail.com">Contact directly</a>
+            </div>
+            <div class="hero-meta">
+              <button class="meta-link" id="copyEmailBtn" title="Copy email address">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                usfakbari@gmail.com
+              </button>
+              <a class="meta-link" href="https://github.com/USFAkbari" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                GitHub
+              </a>
+              <a class="meta-link" href="https://linkedin.com/in/yousefakbari" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="portrait-col hero-enter hero-enter-2">
+            <div class="portrait-frame">
+              <img src="assets/img/prof_pic.jpg" alt="Yousef Akbari" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="portrait-fallback">YA</div>
+            </div>
+            <div class="availability">
+              <span class="availability-row"><span class="led led-g" aria-hidden="true"></span>Open to relocation</span>
+              <span style="padding-left:15px;color:var(--ink-3)">Mashhad, Iran</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Spec Ledger -->
+        <div class="spec-ledger" aria-label="Production metrics">
+          <div class="spec-cell">
+            <span class="spec-val">2.5+ yrs</span>
+            <span class="spec-label">Production DevOps</span>
+            <span class="spec-note">ESXi, Docker, Linux</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">100,000+</span>
+            <span class="spec-label">Registered users</span>
+            <span class="spec-note">shamim313.com</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">200+</span>
+            <span class="spec-label">Virtual machines</span>
+            <span class="spec-note">4 lifecycle envs</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">1–10 TB</span>
+            <span class="spec-label">TrueNAS ZFS</span>
+            <span class="spec-note">Automated snapshots</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-val">6+ mo</span>
+            <span class="spec-label">Zero-downtime VoIP</span>
+            <span class="spec-note">FreePBX, 20+ ext.</span>
+          </div>
+          <button class="spec-cell" data-route="transcripts" title="Open academic transcripts">
+            <span class="spec-val">16.54/20</span>
+            <span class="spec-label">Last 2 years GPA</span>
+            <span class="spec-note">82.72% (open transcripts)</span>
+          </button>
+        </div>
+
+        <!-- Research Interests -->
+        <div class="band">
+          <div class="band-head">
+            <div>
+              <h2>Research interests</h2>
+              <p>Select a focus area to filter matching projects.</p>
+            </div>
+          </div>
+          <div class="focus-grid">
+            <button class="focus-cell" data-jump-project="Applied AI & Computer Vision">
+              <div class="focus-head"><span class="led led-r" aria-hidden="true"></span><h3>Applied AI & CV</h3></div>
+              <p>Image processing, feature extraction, and pattern recognition on scientific datasets.</p>
+              <span class="focus-cta">View AI work</span>
+            </button>
+            <button class="focus-cell" data-jump-project="Full-Stack & Systems">
+              <div class="focus-head"><span class="led led-r" aria-hidden="true"></span><h3>MLOps</h3></div>
+              <p>Bridging ML to production with container pipelines and automated quality gates.</p>
+              <span class="focus-cta">View pipelines</span>
+            </button>
+            <button class="focus-cell" data-jump-project="Cloud-Native & Systems">
+              <div class="focus-head"><span class="led led-g" aria-hidden="true"></span><h3>Reliability</h3></div>
+              <p>Empirical evaluation of canary/blue-green deployments and system resilience.</p>
+              <span class="focus-cta">View operations</span>
+            </button>
+            <button class="focus-cell" data-jump-project="Linux Operations">
+              <div class="focus-head"><span class="led led-b" aria-hidden="true"></span><h3>Cloud-Native</h3></div>
+              <p>Distributed container architectures, cluster automation, and storage resilience.</p>
+              <span class="focus-cta">View Linux ops</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Academic & Technical Highlights -->
+        <div class="band">
+          <div class="band-head">
+            <h2>Academic and technical highlights</h2>
+            <button class="text-link" data-route="transcripts">View GPA and transcripts</button>
+          </div>
+          <div class="split-ledger">
+            <div class="split-col-l">
+              <h3 class="sub-h">Education and languages</h3>
+              <p style="margin:0 0 4px;font-weight:600;font-size:0.95rem">Bachelor of Engineering in Computer Engineering (Artificial Intelligence)</p>
+              <p style="margin:0 0 18px;font-size:0.86rem;color:var(--ink-3)">Azad University, North Tehran Branch (2016–2022)</p>
+              <p style="margin:0 0 10px;font-size:0.82rem;font-weight:500;color:var(--ink-2)">Core academic coursework</p>
+              <div class="tag-list" style="margin-bottom:22px">
+                <span class="tag">Artificial Intelligence</span>
+                <span class="tag">Computer Vision</span>
+                <span class="tag">Image Processing</span>
+                <span class="tag">Data Structures & Algorithms</span>
+                <span class="tag">Software Engineering</span>
+                <span class="tag">Database Systems</span>
+                <span class="tag">Computer Networks</span>
+                <span class="tag">Operating Systems</span>
+                <span class="tag">Discrete Mathematics</span>
+                <span class="tag">Probability & Statistics</span>
+              </div>
+              <p style="margin:0 0 8px;font-size:0.82rem;font-weight:500;color:var(--ink-2)">Language proficiency</p>
+              <p style="margin:0;font-size:0.88rem;color:var(--ink-2);line-height:1.6">Persian (Native). English (IELTS in preparation).</p>
+            </div>
+            <div class="split-col-r">
+              <h3 class="sub-h">Systems engineering in production</h3>
+              <div class="prod-row">
+                <strong>Bina Ofogh Nazer (Titek)</strong>
+                <p>Deploying containerized face and license plate recognition services on GPU servers.</p>
+              </div>
+              <div class="prod-row">
+                <strong>Khademan Emam Zaman (shamim313.com)</strong>
+                <p>Administered multi-node VMware ESXi hosting ~10 production VMs serving 100,000+ registered users, automated TrueNAS ZFS snapshots, and containerized 5+ production services.</p>
+              </div>
+              <div class="prod-row">
+                <strong>Part Software Group</strong>
+                <p>Managed infrastructure operations for 200+ virtual machines across 4 lifecycle environments.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Updates -->
+        <div class="band">
+          <div class="band-head">
+            <h2>Recent updates</h2>
+            <button class="text-link" data-route="updates">All updates</button>
+          </div>
+          <div class="row-ledger" id="homeNewsLedger"></div>
+        </div>
+      </section>
+
+      <!-- ======================== 2. CV ======================== -->
+      <section class="view" id="view-cv" aria-label="Curriculum Vitae">
+        <div class="page-head">
+          <div>
+            <h1>Curriculum Vitae</h1>
+            <p>CV of Yousef Akbari. DevOps Engineer with VMware ESXi, Docker, and Linux.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="assets/pdf/Yousef_Akbari_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+            <button class="btn" onclick="window.print()">Print</button>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Contact</h2>
+          <div class="hero-meta">
+            <span>Mashhad, Iran</span>
+            <a class="meta-link" href="mailto:usfakbari@gmail.com">usfakbari@gmail.com</a>
+            <a class="meta-link" href="https://linkedin.com/in/yousefakbari" target="_blank" rel="noopener">linkedin.com/in/yousefakbari</a>
+            <a class="meta-link" href="https://github.com/USFAkbari" target="_blank" rel="noopener">github.com/USFAkbari</a>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Research interests</h2>
+          <div class="cv-2col">
+            <div class="cv-sub"><h4><span class="led led-r" style="margin-right:7px"></span>Applied AI & Computer Vision</h4><p>Image processing, object detection, and pattern recognition across real-world and scientific datasets.</p></div>
+            <div class="cv-sub"><h4><span class="led led-r" style="margin-right:7px"></span>Machine Learning Operations (MLOps)</h4><p>Bridging ML model development and production-grade deployment via automated pipelines, containerization, and CI/CD quality gates.</p></div>
+            <div class="cv-sub"><h4><span class="led led-g" style="margin-right:7px"></span>Software Reliability & Release Engineering</h4><p>Empirical evaluation of deployment strategies (canary/blue-green), fault tolerance, and system observability under non-deterministic workloads.</p></div>
+            <div class="cv-sub"><h4><span class="led led-b" style="margin-right:7px"></span>Cloud-Native Systems & Intelligent Automation</h4><p>Distributed containerized architectures and AI-driven decision-making in cluster orchestration.</p></div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Experience</h2>
+          <div>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3>DevOps Engineer & Product Manager</h3>
+                <span class="cv-date">Oct 2026 – Present</span>
+              </div>
+              <div class="cv-org">Bina Ofogh Nazer (Titek), Iran</div>
+              <ul class="cv-bullets">
+                <li>Deploy containerized face detection, face recognition, and license plate recognition services with Docker for an intelligent video surveillance (CCTV) product.</li>
+                <li>Maintain the GPU servers that run model inference, and handle monitoring and CI/CD for the production vision services.</li>
+                <li>Manage the intelligent video surveillance product; represented the company at the Petrofan exhibition.</li>
+              </ul>
+            </article>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3>Systems & DevOps Engineer</h3>
+                <span class="cv-date">Jan 2025 – Oct 2026</span>
+              </div>
+              <div class="cv-org">Khademan Emam Zaman, Mashhad, Iran</div>
+              <ul class="cv-bullets">
+                <li>Administered a multi-node VMware ESXi environment hosting approximately 10 production VMs for a nationally distributed platform serving 100,000+ registered users.</li>
+                <li>Containerized 5+ production services with Docker, reducing deployment time by approximately 10% and limiting configuration drift.</li>
+                <li>Automated backup and maintenance workflows with Veeam and Bash, recovering approximately 3–4 hours per week.</li>
+                <li>Maintained zero-downtime operation for 6+ months on a FreePBX VoIP system supporting 20+ staff extensions.</li>
+                <li>Managed MikroTik networking (VLANs, firewall rules, DHCP, access control) and TrueNAS ZFS storage with automated snapshots for 1–10 TB of data.</li>
+              </ul>
+            </article>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3>DevOps Engineer</h3>
+                <span class="cv-date">Apr 2024 – Jan 2025</span>
+              </div>
+              <div class="cv-org">Part Software Group, Mashhad, Iran</div>
+              <ul class="cv-bullets">
+                <li>Managed 200+ virtual machines across development, staging, QA, and production environments.</li>
+                <li>Standardized deployment workflows on the company's in-house Docker container platform (Kakado), and supported OS hardening, patching, monitoring, and weekly releases.</li>
+              </ul>
+            </article>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3>Mandatory Military Service</h3>
+                <span class="cv-date">Jan 2023 – Apr 2024</span>
+              </div>
+              <div class="cv-org">Islamic Republic of Iran Armed Forces, Iran</div>
+              <ul class="cv-bullets">
+                <li>Completed compulsory national service.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Education</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>Bachelor of Engineering in Computer Engineering (Artificial Intelligence)</h3>
+              <span class="cv-date">Sep 2016 – Sep 2022</span>
+            </div>
+            <div class="cv-org">Azad University, North Tehran Branch, Tehran, Iran</div>
+            <p style="margin:0;font-size:0.88rem;color:var(--ink-2);line-height:1.6;max-width:72ch">Relevant Coursework: Artificial Intelligence, Computer Vision, Image Processing, Data Structures & Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems, Discrete Mathematics, Probability & Statistics.</p>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Technical skills</h2>
+          <div class="cv-2col">
+            <div class="cv-sub"><h4>Programming & Scripting</h4><div class="tag-list"><span class="tag mono">Bash / Shell</span><span class="tag mono">Python (foundational)</span><span class="tag mono">JavaScript</span><span class="tag mono">HTML / CSS</span><span class="tag mono">SQL databases</span><span class="tag mono">Nginx</span></div></div>
+            <div class="cv-sub"><h4>DevOps & Cloud-Native</h4><div class="tag-list"><span class="tag tag-b">Docker</span><span class="tag tag-b">Docker Compose</span><span class="tag">CI/CD (GitHub Actions; GitLab CI in progress)</span><span class="tag">Git</span><span class="tag">Ubuntu, CentOS, Rocky Linux</span><span class="tag">Windows Server</span><span class="tag">VMware ESXi</span></div></div>
+            <div class="cv-sub"><h4>AI/ML & Data Engineering</h4><div class="tag-list"><span class="tag tag-r">OpenCV</span><span class="tag">NumPy & Pandas</span><span class="tag">scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">GPU inference deployment</span><span class="tag">pyzk (Biometrics)</span></div></div>
+            <div class="cv-sub"><h4>Systems & Infrastructure</h4><div class="tag-list"><span class="tag tag-g">TrueNAS / ZFS</span><span class="tag">MikroTik RouterOS</span><span class="tag">TCP/IP, DNS, DHCP</span><span class="tag">VLAN & Firewall</span><span class="tag">SIP</span><span class="tag">FreePBX / VoIP</span><span class="tag">Veeam Backup</span></div></div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Academic & research projects</h2>
+          <div>
+            <article class="cv-entry">
+              <div class="cv-entry-head"><h3>Automated Detection and Classification of Solar System Planets</h3><span class="cv-date">2020 – 2021</span></div>
+              <div class="cv-org">Course Project, Azad University, North Tehran Branch</div>
+              <ul class="cv-bullets" style="margin-bottom:10px">
+                <li>Designed a computer vision pipeline for detecting and classifying planets in astronomical imagery from NASA and ESA archives.</li>
+                <li>Built a multi-stage preprocessing workflow including Gaussian/median filtering, CLAHE contrast enhancement, and background subtraction.</li>
+                <li>Extracted shape descriptors (circularity, eccentricity), color histograms, and GLCM texture features; trained multi-class SVM and KNN classifiers for accurate celestial identification.</li>
+              </ul>
+              <div class="tag-list"><span class="tag mono">Python</span><span class="tag mono">OpenCV</span><span class="tag mono">scikit-learn</span><span class="tag mono">NumPy</span><span class="tag mono">Matplotlib</span></div>
+            </article>
+            <article class="cv-entry">
+              <div class="cv-entry-head"><h3>HR Biometric Attendance System</h3><span class="cv-date">2025 – 2026</span></div>
+              <div class="cv-org">Khademan Emam Zaman, Mashhad, Iran</div>
+              <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-2);max-width:72ch">Built a Python tool that reads fingerprint attendance records from ZKTeco biometric devices with pyzk, processes them with Pandas, and produces HR reports.</p>
+              <div class="tag-list"><span class="tag mono">Python</span><span class="tag mono">Pandas</span><span class="tag mono">pyzk</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Open-source projects</h2>
+          <div class="cv-2col">
+            <div class="cv-sub">
+              <h4>LVM Disk Extender & DevOps Utilities</h4>
+              <p style="margin-bottom:10px">Automated Bash tool for dynamically detecting, extending, and resizing Logical Volume Management (LVM) partitions in production Linux systems.</p>
+              <div class="tag-list" style="margin-bottom:8px"><span class="tag mono">Bash</span><span class="tag mono">Linux</span><span class="tag mono">LVM</span><span class="tag mono">SysAdmin</span></div>
+              <a class="text-link" href="https://github.com/USFAkbari/LVM_Disk_Extender" target="_blank" rel="noopener">Open GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-sec-label">Certifications & languages</h2>
+          <div class="cv-2col">
+            <div class="cv-sub">
+              <h4>Certifications</h4>
+              <ul class="cv-bullets" style="font-size:0.87rem">
+                <li>Crash Course on Python, Google / Coursera <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
+                <li>Using Python to Interact with the OS, Google / Coursera <span class="tag" style="padding:1px 6px;font-size:0.7rem">In progress</span></li>
+              </ul>
+            </div>
+            <div class="cv-sub">
+              <h4>Languages</h4>
+              <ul class="cv-bullets" style="font-size:0.87rem">
+                <li><strong>Persian (Farsi):</strong> Native</li>
+                <li><strong>English:</strong> IELTS in preparation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== 3. PROJECTS ======================== -->
+      <section class="view" id="view-projects" aria-label="Featured Projects">
+        <div class="page-head">
+          <div>
+            <h1>Featured Projects</h1>
+            <p>Engineering platforms, cloud architectures, data automation pipelines, and AI research projects. Select any tile to open its draggable architecture sheet.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <div class="segmented" id="projectFilters" role="tablist" aria-label="Filter projects">
+            <div class="seg-indicator" id="projIndicator" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+
+      <!-- ======================== 4. REPOSITORIES ======================== -->
+      <section class="view" id="view-repositories" aria-label="Repositories">
+        <div class="page-head">
+          <div>
+            <h1>Repositories</h1>
+            <p>Open-source DevOps automation tools, cloud scripts, system utilities, and machine learning models.</p>
+          </div>
+          <a class="btn" href="https://github.com/USFAkbari" target="_blank" rel="noopener">github.com/USFAkbari</a>
+        </div>
+        <div class="filter-bar">
+          <div class="segmented" id="repoFilters" role="tablist" aria-label="Filter repositories">
+            <div class="seg-indicator" id="repoIndicator" aria-hidden="true"></div>
+          </div>
+          <div class="search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="repoSearch" class="search-input" placeholder="Search repos or stack..." aria-label="Search repositories" />
+          </div>
+        </div>
+        <div class="repos-grid" id="reposGrid"></div>
+      </section>
+
+      <!-- ======================== 5. TRANSCRIPTS ======================== -->
+      <section class="view" id="view-transcripts" aria-label="Transcripts">
+        <div class="page-head">
+          <div>
+            <h1>Transcripts</h1>
+            <p>B.Sc. in Computer Engineering (Artificial Intelligence), Islamic Azad University, North Tehran Branch (IAUNTB). 144 completed credits. Unofficial academic evaluation.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="assets/pdf/Yousef_Akbari_Last_2_Years_Transcript.pdf" target="_blank" rel="noopener">Last 2 years PDF</a>
+            <button class="btn" id="previewTranscriptBtn">Preview PDF</button>
+            <button class="btn" onclick="window.print()">Print</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <span class="kpi-label">Last 2 years GPA (20-pt)</span>
+            <span class="kpi-val">16.54<span style="font-size:0.95rem;color:var(--ink-3)">/20</span></span>
+            <div class="kpi-sub"><span class="tag tag-g">82.72%</span><span>First Class equiv.</span></div>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">WES Canada scale</span>
+            <span class="kpi-val">3.36<span style="font-size:0.95rem;color:var(--ink-3)">/4.0</span></span>
+            <div class="kpi-sub"><span class="tag tag-g">+0.62</span><span>vs cumulative 2.74</span></div>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">OMSAS Ontario scale</span>
+            <span class="kpi-val">3.61<span style="font-size:0.95rem;color:var(--ink-3)">/4.0</span></span>
+            <div class="kpi-sub"><span class="tag tag-g">+0.39</span><span>vs cumulative 3.22</span></div>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Western Canada (UBC/SFU)</span>
+            <span class="kpi-val">3.83<span style="font-size:0.95rem;color:var(--ink-3)">/4.33</span></span>
+            <div class="kpi-sub"><span class="tag tag-g">+0.48</span><span>vs cumulative 3.35</span></div>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="band-head">
+            <div>
+              <h2>Semester progression (0–20 scale)</h2>
+              <p>Hover or tap a semester point to inspect credits, percentage, WES, and OMSAS values.</p>
+            </div>
+            <span class="tag tag-g mono">12.97 to 18.74 peak</span>
+          </div>
+          <div class="chart-shell" id="gpaChartShell">
+            <div class="chart-tip" id="chartTip" role="tooltip"></div>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="band-head">
+            <div>
+              <h2>Comparative GPA conversion matrix</h2>
+              <p>Last 2 years (65 credits across 5 terms) compared against cumulative standing.</p>
+            </div>
+          </div>
+          <div class="matrix-grid" id="matrixGrid"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Semester</th>
+                  <th>Credits</th>
+                  <th>Average (/20)</th>
+                  <th>Percent</th>
+                  <th>WES (4.0)</th>
+                  <th>OMSAS (4.0)</th>
+                </tr>
+              </thead>
+              <tbody id="semesterBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="band-head">
+            <div>
+              <h2>Coursework details (29 courses)</h2>
+              <p>Filter counts stay synchronized directly with the course records.</p>
+            </div>
+            <span class="tag mono">65 completed credits</span>
+          </div>
+          <div class="filter-bar" style="padding-top:0;border-bottom:0;margin-bottom:14px">
+            <div class="segmented" id="courseFilters" role="tablist" aria-label="Filter coursework">
+              <div class="seg-indicator" id="courseIndicator" aria-hidden="true"></div>
+            </div>
+            <div class="search-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="courseSearch" class="search-input" placeholder="Search course name..." aria-label="Search course name" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Semester</th>
+                  <th>Type</th>
+                  <th>Cr</th>
+                  <th>Grade (/20)</th>
+                  <th>Letter / GPA</th>
+                </tr>
+              </thead>
+              <tbody id="coursesBody"></tbody>
+            </table>
+          </div>
+          <p id="courseCount" class="mono" style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-3)"></p>
+        </div>
+
+        <div class="band">
+          <div class="band-head"><h2>Download center and grading notes</h2></div>
+          <div class="dl-grid" style="margin-bottom:24px">
+            <div class="dl-card">
+              <h4>Last 2 years unofficial transcript</h4>
+              <p>Senior curriculum breakdown (65 credits across 5 terms) covering specialized AI, systems, and engineering courses with GPA calculations.</p>
+              <div class="dl-actions">
+                <a class="btn btn-sm btn-primary" href="assets/pdf/Yousef_Akbari_Last_2_Years_Transcript.pdf" target="_blank" rel="noopener">PDF</a>
+                <a class="btn btn-sm" href="assets/Transcripts/last_2_years_transcript.csv" target="_blank" rel="noopener">CSV</a>
+                <a class="btn btn-sm" href="assets/Transcripts/last_2_years_transcript.xlsx" target="_blank" rel="noopener">Excel</a>
+                <button class="btn btn-sm" onclick="openPdfPreview('Last 2 years unofficial transcript','assets/pdf/Yousef_Akbari_Last_2_Years_Transcript.pdf')">Preview</button>
+              </div>
+            </div>
+            <div class="dl-card">
+              <h4>Full unofficial transcript</h4>
+              <p>Complete 144-credit academic record spanning all undergraduate coursework, semester averages, and multi-scale conversion data.</p>
+              <div class="dl-actions">
+                <a class="btn btn-sm btn-primary" href="assets/pdf/Yousef_Akbari_Full_Unofficial_Transcript.pdf" target="_blank" rel="noopener">PDF</a>
+                <a class="btn btn-sm" href="assets/Transcripts/full_transcript.csv" target="_blank" rel="noopener">CSV</a>
+                <a class="btn btn-sm" href="assets/Transcripts/full_transcript.xlsx" target="_blank" rel="noopener">Excel</a>
+                <button class="btn btn-sm" onclick="openPdfPreview('Full unofficial transcript','assets/pdf/Yousef_Akbari_Full_Unofficial_Transcript.pdf')">Preview</button>
+              </div>
+            </div>
+          </div>
+          <ul class="cv-bullets">
+            <li>Iranian universities evaluate coursework on a strict 0–20 numerical scale, where 10.00 is passing and 16.00+ represents First Class / distinction standing.</li>
+            <li>Senior year performance surge reflects specialization in AI, Computer Vision, NLP, Networks, and Capstone thesis, averaging 16.54 / 20.00 (82.72%).</li>
+            <li>Equivalencies are computed using both WES Canada (course-weighted 4.00) and OMSAS Ontario (sub-grade 4.00) as well as Western Canada UBC/SFU (4.33) frameworks.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ======================== 6. UPDATES ======================== -->
+      <section class="view" id="view-updates" aria-label="Updates">
+        <div class="page-head">
+          <div>
+            <h1>Updates</h1>
+            <p>News and announcements.</p>
+          </div>
+        </div>
+        <div class="band">
+          <div class="split-ledger">
+            <div class="split-col-l">
+              <h2 class="sub-h">News announcements</h2>
+              <div class="row-ledger" id="updatesLedger"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>© 2026 Yousef Akbari. </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <button class="meta-link" data-route="transcripts">Transcripts</button>
+        <button class="meta-link" data-route="updates">Updates</button>
+        <a href="https://github.com/USFAkbari" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/yousefakbari" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="back-top" id="backTopBtn" aria-label="Scroll to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div class="sheet-scrim" id="sheetScrim" aria-hidden="true"></div>
+  <aside class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-handle" id="sheetHandle">
+      <div class="grabber" aria-hidden="true"></div>
+      <div class="sheet-top">
+        <span class="tag" id="sheetBadge">Architecture details</span>
+        <button class="btn btn-sm" id="sheetCloseBtn">Close</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </aside>
+
+  <div class="cmd-scrim" id="cmdScrim" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to pages, projects, repos, or actions..." autocomplete="off" />
+        <span class="tag mono" style="font-size:0.68rem">Esc</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       DATA — Complete verbatim content from usfakbari.github.io
+       Neutral gray wireframes + single calibrated RGB signal accent per schema
+       ========================================================================= */
+    const SCHEMATICS = {
+      planets: `<svg viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="210" cy="60" rx="156" ry="39" stroke="var(--line)" stroke-dasharray="4 4"/>
+        <ellipse cx="210" cy="60" rx="104" ry="26" stroke="var(--line-strong)"/>
+        <circle cx="210" cy="60" r="14" stroke="var(--ink-2)" fill="var(--surface)"/>
+        <circle cx="210" cy="60" r="4" fill="var(--ink)"/>
+        <circle cx="110" cy="48" r="9" stroke="var(--rgb-r)" fill="var(--rgb-r-soft)"/>
+        <rect x="93" y="31" width="34" height="34" rx="4" stroke="var(--rgb-r)" stroke-dasharray="3 2"/>
+        <circle cx="316" cy="68" r="12" stroke="var(--ink-2)" fill="var(--surface)"/>
+        <rect x="296" y="48" width="40" height="40" rx="4" stroke="var(--line-strong)" stroke-dasharray="3 2"/>
+        <text x="110" y="23" text-anchor="middle" fill="var(--ink-2)" font-size="8.5" font-family="Geist Mono,monospace">CLAHE + GLCM</text>
+        <text x="316" y="40" text-anchor="middle" fill="var(--ink-2)" font-size="8.5" font-family="Geist Mono,monospace">SVM / KNN</text>
+      </svg>`,
+      biometric: `<svg viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="26" width="88" height="68" rx="8" stroke="var(--line-strong)" fill="var(--surface)"/>
+        <path d="M54 62c0-8 6-14 14-14s14 6 14 14M60 66c0-4 3.5-7 8-7s8 3 8 7" stroke="var(--rgb-r)" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="68" y="82" text-anchor="middle" fill="var(--ink-3)" font-size="8.5" font-family="Geist Mono,monospace">ZKTeco pyzk</text>
+        <path d="M112 60h34" stroke="var(--line-strong)"/>
+        <rect x="146" y="26" width="112" height="68" rx="8" stroke="var(--line-strong)" fill="var(--surface)"/>
+        <text x="202" y="55" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600" font-family="Geist,sans-serif">Pandas ETL</text>
+        <text x="202" y="72" text-anchor="middle" fill="var(--ink-3)" font-size="8.5" font-family="Geist Mono,monospace">attendance logs</text>
+        <path d="M258 60h34" stroke="var(--line-strong)"/>
+        <rect x="292" y="26" width="104" height="68" rx="8" stroke="var(--line-strong)" fill="var(--surface)"/>
+        <path d="M316 74V60M334 74V50M352 74V56M370 74V42" stroke="var(--rgb-g)" stroke-width="5" stroke-linecap="round"/>
+        <text x="344" y="86" text-anchor="middle" fill="var(--ink-3)" font-size="8" font-family="Geist Mono,monospace">HR reports</text>
+      </svg>`,
+      infra: `<svg viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="16" width="112" height="36" rx="8" stroke="var(--line-strong)" fill="var(--surface)"/>
+        <text x="84" y="38" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Geist,sans-serif">VMware ESXi</text>
+        <rect x="154" y="16" width="112" height="36" rx="8" stroke="var(--rgb-b)" fill="var(--surface)"/>
+        <text x="210" y="38" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Geist,sans-serif">Docker × 5+</text>
+        <rect x="280" y="16" width="112" height="36" rx="8" stroke="var(--line-strong)" fill="var(--surface)"/>
+        <text x="336" y="38" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Geist,sans-serif">FreePBX VoIP</text>
+        <path d="M84 52v18h252V52M210 52v18" stroke="var(--line-strong)"/>
+        <rect x="74" y="70" width="272" height="36" rx="8" stroke="var(--rgb-g)" fill="var(--surface)"/>
+        <circle cx="94" cy="88" r="3.5" fill="var(--rgb-g)"/>
+        <text x="218" y="92" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="500" font-family="Geist Mono,monospace">TrueNAS ZFS (1–10 TB), 100k+ users</text>
+      </svg>`,
+      lvm: `<svg viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="30" y="32" fill="var(--ink-3)" font-size="9" font-family="Geist Mono,monospace">/dev/vg_prod/lv_root</text>
+        <rect x="30" y="42" width="360" height="30" rx="6" fill="var(--surface)" stroke="var(--line-strong)"/>
+        <rect x="34" y="46" width="212" height="22" rx="4" fill="var(--ink-3)"/>
+        <rect x="250" y="46" width="108" height="22" rx="4" fill="var(--rgb-g-soft)" stroke="var(--rgb-g)" stroke-dasharray="3 2"/>
+        <text x="140" y="61" text-anchor="middle" fill="var(--bg)" font-size="9" font-weight="600" font-family="Geist Mono,monospace">Existing EXT4 / XFS</text>
+        <text x="304" y="61" text-anchor="middle" fill="var(--rgb-g)" font-size="9" font-weight="600" font-family="Geist Mono,monospace">+Auto extend</text>
+        <text x="30" y="94" fill="var(--ink-2)" font-size="9" font-family="Geist Mono,monospace">pvresize -> lvextend -l +100%FREE -> resize2fs</text>
+      </svg>`,
+    };
+
+    const PROJECTS = [
+      {
+        id: 'planets',
+        title: 'Automated Detection & Classification of Solar System Planets',
+        category: 'Applied AI & Computer Vision',
+        led: 'led-r',
+        url: 'https://github.com/USFAkbari',
+        urlLabel: 'GitHub profile',
+        art: SCHEMATICS.planets,
+        bullets: [
+          ['Core purpose', 'Computer vision and machine learning pipeline for detecting and classifying solar system planets in NASA and ESA astronomical imagery.'],
+          ['Image processing', 'Multi-stage filtering (Gaussian, median), contrast optimization (CLAHE), Canny edge detection, and OpenCV contour segmentation.'],
+          ['Feature extraction & ML', 'Extracted shape moments, GLCM texture metrics, and color histograms; evaluated SVM and KNN multi-class classifiers for high-accuracy identification.']
+        ],
+        tags: ['Python', 'OpenCV', 'scikit-learn', 'NumPy', 'Matplotlib', 'Computer Vision'],
+        detail: {
+          subtitle: 'Computer vision & image processing pipeline for detecting and classifying planets in NASA/ESA astronomical imagery (2020–2021).',
+          overview: 'Course project completed at Azad University, North Tehran Branch (2020–2021). Designed and implemented an automated computer vision pipeline for detecting, segmenting, and classifying celestial bodies and planets in scientific astronomical imagery obtained from NASA and ESA public archives.',
+          features: [
+            'Preprocessing: Gaussian/median filtering, global histogram equalization, CLAHE contrast enhancement, background subtraction.',
+            'Segmentation & detection: Canny edge detection, morphological operations, OpenCV contour extraction.',
+            'Feature extraction: Morphological descriptors, photometric intensity moments, RGB/HSV histograms, GLCM texture features.',
+            'Classification & evaluation: Multi-class SVM and KNN classifiers.'
+          ],
+          stack: ['Python', 'OpenCV', 'scikit-learn', 'NumPy', 'SciPy', 'Matplotlib']
+        }
+      },
+      {
+        id: 'biometric',
+        title: 'HR Biometric Attendance System',
+        category: 'Data Engineering & Automation',
+        led: 'led-r',
+        url: 'https://github.com/USFAkbari/Attendance_Ddashboard',
+        urlLabel: 'GitHub',
+        art: SCHEMATICS.biometric,
+        bullets: [
+          ['Core purpose', 'Python tool that reads fingerprint attendance records from ZKTeco biometric devices with pyzk.'],
+          ['Processing', 'Processes the records with Pandas and produces HR reports.']
+        ],
+        tags: ['Python', 'Pandas', 'pyzk'],
+        detail: {
+          subtitle: 'Fingerprint attendance records to HR reports.',
+          overview: 'A Python tool built at Khademan Emam Zaman (2025–2026) that reads attendance records from ZKTeco devices and produces HR reports.',
+          features: ['Reads ZKTeco devices with pyzk', 'Processes records with Pandas', 'Produces HR reports'],
+          stack: ['Python', 'Pandas', 'pyzk']
+        }
+      },
+      {
+        id: 'infra',
+        title: 'Enterprise DevOps & Cloud Infrastructure Operations',
+        category: 'Cloud-Native & Systems',
+        led: 'led-g',
+        url: 'https://github.com/USFAkbari',
+        urlLabel: 'GitHub profile',
+        art: SCHEMATICS.infra,
+        bullets: [
+          ['High-availability clusters', 'Maintained multi-node VMware ESXi production environments hosting ~10 production VMs serving over 100,000 registered users.'],
+          ['Containerization & automation', 'Containerized 5+ production services using Docker Compose, automated backup pipelines via Bash and TrueNAS ZFS snapshots.'],
+          ['Telephony & storage', 'Zero-downtime FreePBX VoIP communications and TrueNAS ZFS storage arrays (1–10 TB) with automated snapshot replication.']
+        ],
+        tags: ['VMware ESXi', 'Docker', 'TrueNAS ZFS', 'FreePBX', 'Bash', 'Ubuntu Server'],
+        detail: {
+          subtitle: 'Virtualization cluster administration (VMware ESXi), containerized service delivery (Docker), and automated DR pipelines for 100k+ users.',
+          overview: 'Administered and automated production VMware ESXi hypervisors, containerized microservices, and network infrastructure at Khademan Emam Zaman (shamim313.com) and Part Software Group.',
+          features: ['High-Availability Cluster Operations', 'Docker Containerization', 'Disaster Recovery & Automation', 'VoIP Telephony', 'Storage & Security Policies'],
+          stack: ['VMware ESXi', 'Docker', 'Docker Compose', 'Bash', 'TrueNAS ZFS', 'Veeam', 'FreePBX', 'Ubuntu Server']
+        }
+      },
+      {
+        id: 'lvm',
+        title: 'LVM Disk Extender & Open-Source DevOps Utilities',
+        category: 'Linux Operations',
+        led: 'led-b',
+        url: 'https://github.com/USFAkbari/LVM_Disk_Extender',
+        urlLabel: 'GitHub',
+        art: SCHEMATICS.lvm,
+        bullets: [
+          ['Core purpose', 'Automated operational utility for dynamically inspecting, extending, and resizing Logical Volume Management (LVM) partitions in production Linux systems.'],
+          ['DevOps toolkit', 'Part of an open-source suite including automated Mattermost Team Edition deployment, Docker environment bootstrap scripts, and proxy health checkers.']
+        ],
+        tags: ['Bash', 'Linux', 'LVM', 'Docker', 'SysAdmin', 'Shell Automation'],
+        detail: {
+          subtitle: 'Zero-downtime Linux LVM expansion and operational bootstrap suite.',
+          overview: 'Automated Bash utility for dynamically detecting, extending, and resizing Logical Volume Management (LVM) partitions in production Linux environments, alongside Mattermost, Docker bootstrap, and proxy health checker scripts.',
+          features: ['Automatic unallocated block device detection', 'Online PV/VG/LV resizing with ext4/xfs growth', 'Companion Mattermost & Docker provisioning toolkit'],
+          stack: ['Bash', 'Linux', 'LVM2', 'Docker', 'SysAdmin']
+        }
+      }
+    ];
+
+    const REPOS = [
+      { name: 'DnsMnager', url: 'https://github.com/USFAkbari/DnsMnager', stars: 1, category: 'DevOps & Networking', led: 'led-b', purpose: 'Automated DNS record management and upstream nameserver switching utility for Linux servers.', cap: 'Rapid CLI-based host resolution updates, upstream DNS health verification, and zero-downtime cache flushing.', tags: ['Bash', 'Linux', 'DNS', 'Systemd'] },
+      { name: 'LVM_Disk_Extender', url: 'https://github.com/USFAkbari/LVM_Disk_Extender', stars: 1, category: 'Storage & Systems', led: 'led-g', purpose: 'Automated zero-downtime Linux LVM logical volume resize and partition expansion tool.', cap: 'Scans unallocated block devices, auto-resizes physical/volume groups, and grows ext4/xfs filesystems online.', tags: ['Bash', 'LVM2', 'Storage Automation', 'Linux'] },
+      { name: 'docker_Initiation', url: 'https://github.com/USFAkbari/docker_Initiation', stars: 1, category: 'DevOps & Cloud', led: 'led-b', purpose: 'Production-ready Docker Engine & Docker Compose provisioning and security hardening script.', cap: 'Automated daemon.json registry mirror configuration, log rotation caps, non-root user groups, and systemd tuning.', tags: ['Docker', 'Docker Compose', 'Shell', 'Provisioning'] },
+      { name: 'proxy-health-checker', url: 'https://github.com/USFAkbari/proxy-health-checker', stars: 1, category: 'Observability & Reliability', led: 'led-g', purpose: 'High-frequency health probe & latency benchmark utility for reverse proxies, CDN edge nodes, and load balancers.', cap: 'Multi-target status code assertions, SSL expiry checks, response time histograms, and automatic failover hooks.', tags: ['Bash', 'cURL', 'Observability', 'Nginx'] },
+      { name: 'Push_Notification', url: 'https://github.com/USFAkbari/Push_Notification', stars: 1, category: 'Backend & Messaging', led: 'led-b', purpose: 'Multi-channel push notification backend and client subscription lifecycle service.', cap: 'Web Push protocol implementation with VAPID authentication, payload encryption, and subscriber queue dispatching.', tags: ['Python', 'WebPush', 'Service Workers', 'REST API'] },
+      { name: 'Excel_Service', url: 'https://github.com/USFAkbari/Excel_Service', stars: 1, category: 'Data Automation', led: 'led-r', purpose: 'Automated spreadsheet ingestion, reconciliation, and structured report generation microservice.', cap: 'Persian/RTL layout formatting, automated column matching across heterogeneous exports, and formula preservation.', tags: ['Python', 'Pandas', 'openpyxl', 'ETL'] },
+      { name: 'Bia_Pain_Bache', url: 'https://github.com/USFAkbari/Bia_Pain_Bache', stars: 0, category: 'Networking & Core', led: 'led-b', purpose: 'Cross-platform network proxy management GUI panel and subscription aggregator.', cap: 'TCP fragmentation tuning, Cloudflare WARP configuration, and unified routing rules for sing-box & Xray clients.', tags: ['Go', 'Node.js', 'sing-box', 'xray-core'] },
+      { name: 'Audio_Signal_Processing', url: 'https://github.com/USFAkbari/Audio_Signal_Processing', stars: 1, category: 'AI & Signal Processing', led: 'led-r', purpose: 'Audio digital signal processing (DSP) and feature extraction toolkit for machine learning models.', cap: 'Computes Mel-spectrograms, MFCC coefficients, chroma features, spectral roll-off, and zero-crossing rates.', tags: ['Python', 'Librosa', 'DSP', 'NumPy'] },
+      { name: 'House Price Prediction (Linear Regression)', url: 'https://github.com/USFAkbari/house-price-prediction-linear-regression', stars: 1, category: 'Applied AI', led: 'led-r', purpose: 'Multivariate linear regression pipeline with exploratory data analysis and statistical validation.', cap: 'Outlier detection, multicollinearity mitigation (VIF), gradient descent optimization, and regression diagnostics.', tags: ['Python', 'scikit-learn', 'Pandas', 'EDA'] },
+      { name: 'ToValet', url: 'https://github.com/USFAkbari/ToValet', stars: 1, category: 'DevOps & Tooling', led: 'led-g', purpose: 'Zero-configuration local web development server environment for Linux inspired by Laravel Valet.', cap: 'Automatic site discovery, wildcard local DNS routing (.test domains), on-the-fly Nginx vhost generation, and local SSL certificates.', tags: ['Shell', 'Nginx', 'Dnsmasq', 'Local Dev'] }
+    ];
+
+    const GPA_MATRIX = [
+      { label: 'Iranian 20-point scale', last2: '16.54 / 20', cum: 'Cum 14.61 / 20', pct: 82.7, standing: 'Distinction', color: 'var(--rgb-g)' },
+      { label: 'Equivalent percentage', last2: '82.72%', cum: 'Cum 73.03%', pct: 82.7, standing: 'First Class', color: 'var(--rgb-g)' },
+      { label: 'WES Canada (4.00)', last2: '3.36 / 4.00', cum: 'Cum 2.74 / 4.00', pct: 84, standing: 'Very Good / B+', color: 'var(--rgb-b)' },
+      { label: 'OMSAS Ontario (4.00)', last2: '3.61 / 4.00', cum: 'Cum 3.22 / 4.00', pct: 90.2, standing: 'A / Excellent', color: 'var(--rgb-g)' },
+      { label: 'Western Canada UBC/SFU', last2: '3.83 / 4.33', cum: 'Cum 3.35 / 4.33', pct: 88.5, standing: 'A / Excellent', color: 'var(--rgb-g)' }
+    ];
+
+    const SEMESTERS = [
+      { id: 'Fall 2020', full: 'First Semester 1399-1400 (Fall 2020)', cr: 16, avg: 12.97, pct: '64.84%', wes: '2.41', omsas: '2.00' },
+      { id: 'Fall 2021', full: 'First Semester 1400-1401 (Fall 2021)', cr: 17, avg: 14.85, pct: '74.26%', wes: '2.99', omsas: '2.94' },
+      { id: 'Spring 2022', full: 'Second Semester 1400-1401 (Spring 2022)', cr: 21, avg: 18.74, pct: '93.69%', wes: '3.96', omsas: '4.00' },
+      { id: 'Summer 2022', full: 'Summer Semester 1400-1401 (Summer 2022)', cr: 7, avg: 16.87, pct: '84.36%', wes: '3.57', omsas: '3.57' },
+      { id: 'Fall 2022', full: 'First Semester 1401-1402 (Fall 2022)', cr: 4, avg: 17.75, pct: '88.75%', wes: '4.00', omsas: '4.00' }
+    ];
+
+    const COURSES = [
+      ['Software Engineering 2', 'Fall 2020', 'Theoretical', '3.0', '12.00', 'C (2.0)', false],
+      ['Signals and Systems', 'Fall 2020', 'Theoretical', '3.0', '10.00', 'D (1.0)', false],
+      ['Object-Oriented Systems Design', 'Fall 2020', 'Theoretical', '3.0', '13.50', 'C+ (2.3)', false],
+      ['Microprocessors and Assembly Language', 'Fall 2020', 'Theoretical', '3.0', '11.00', 'D+ (1.3)', false],
+      ['Analytical History of Early Islam', 'Fall 2020', 'Theoretical', '2.0', '18.50', 'A+ (4.0)', false],
+      ['Thematic Interpretation of Nahj al-Balagha', 'Fall 2020', 'Theoretical', '2.0', '15.50', 'B+ (3.3)', false],
+      ['Differential Equations', 'Fall 2021', 'Theoretical', '3.0', '17.00', 'A (3.9)', false],
+      ['Programming Languages Design', 'Fall 2021', 'Theoretical', '3.0', '12.00', 'C (2.0)', false],
+      ['Fundamentals of Computational Intelligence (AI)', 'Fall 2021', 'Theoretical', '3.0', '17.00', 'A (3.9)', true],
+      ['Familiarity with the Holy Quran', 'Fall 2021', 'Theoretical', '1.0', '20.00', 'A+ (4.0)', false],
+      ['Operating Systems', 'Fall 2021', 'Theoretical', '3.0', '10.00', 'D (1.0)', true],
+      ['Digital Systems Computer-Aided Design (CAD)', 'Fall 2021', 'Theoretical', '3.0', '18.00', 'A+ (4.0)', false],
+      ['Physics Laboratory 2', 'Fall 2021', 'Practical', '1.0', '10.50', 'D+ (1.3)', false],
+      ['Thoughts of the Imams of the Islamic Revolution', 'Spring 2022', 'Theoretical', '1.0', '18.00', 'A+ (4.0)', false],
+      ['Computer Networks', 'Spring 2022', 'Theoretical', '3.0', '19.00', 'A+ (4.0)', true],
+      ['Internet Engineering', 'Spring 2022', 'Theoretical', '3.0', '19.75', 'A+ (4.0)', true],
+      ['Fundamentals of Speech and Language Processing (NLP)', 'Spring 2022', 'Theoretical', '3.0', '19.50', 'A+ (4.0)', true],
+      ['Robotics Principles', 'Spring 2022', 'Theoretical', '3.0', '16.75', 'A- (3.7)', true],
+      ['Fundamentals of Computer Vision', 'Spring 2022', 'Theoretical', '3.0', '17.75', 'A (3.9)', true],
+      ['Software Project (Senior Thesis / Capstone)', 'Spring 2022', 'Practical', '3.0', '20.00', 'A+ (4.0)', true],
+      ['Physical Education', 'Spring 2022', 'Theo/Prac', '1.0', '19.00', 'A+ (4.0)', false],
+      ['Microprocessor Laboratory 1', 'Spring 2022', 'Practical', '1.0', '18.25', 'A+ (4.0)', false],
+      ['Engineering Mathematics', 'Summer 2022', 'Theoretical', '3.0', '14.70', 'B (3.0)', false],
+      ['Logic Circuits and Computer Architecture Lab', 'Summer 2022', 'Practical', '1.0', '20.00', 'A+ (4.0)', false],
+      ['Sports 1', 'Summer 2022', 'Practical', '1.0', '17.00', 'A (3.9)', false],
+      ['Internship (Industry Practicum)', 'Summer 2022', 'Practical', '1.0', '20.00', 'A+ (4.0)', false],
+      ['Computer Workshop', 'Summer 2022', 'Practical', '1.0', '17.00', 'A (3.9)', false],
+      ['History of Islamic and Iranian Culture & Civilization', 'Fall 2022', 'Theoretical', '2.0', '18.00', 'A+ (4.0)', false],
+      ['Familiarity with Sacred Defense', 'Fall 2022', 'Theoretical', '2.0', '17.50', 'A (3.9)', false]
+    ];
+
+    const NEWS = [
+      { date: 'Sep 09, 2026', text: 'Launched my personal website.' },
+      { date: 'Jan 01, 2025', text: 'Joined Khademan Emam Zaman (shamim313.com) as Systems and DevOps Engineer, managing multi-node VMware ESXi environments and Docker containerization for a platform serving 100,000+ users.' },
+      { date: 'Apr 01, 2024', text: 'Started my DevOps role at Part Software Group, managing 200+ VMs across dev, staging, QA, and production environments in Mashhad, Iran.' }
+    ];
+
+    /* =========================================================================
+       SPRING ENGINE (user-action physics: nav, segmented filters, draggable sheet)
+       ========================================================================= */
+    const REDUCED_MOTION = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    class Spring {
+      constructor(value, dampingRatio = 1.0, response = 0.30) {
+        this.x = value; this.v = 0; this.target = value;
+        this.dampingRatio = dampingRatio; this.response = response;
+        this.raf = null; this.onUpdate = null;
+      }
+      to(target, opts = {}) {
+        this.target = target;
+        if (opts.velocity !== undefined) this.v = opts.velocity;
+        if (opts.dampingRatio !== undefined) this.dampingRatio = opts.dampingRatio;
+        if (opts.response !== undefined) this.response = opts.response;
+        if (REDUCED_MOTION()) { this.jump(target); return; }
+        if (this.raf) return;
+        let last = performance.now();
+        const step = (now) => {
+          const dt = Math.min((now - last) / 1000, 0.032);
+          last = now;
+          const omega = (2 * Math.PI) / this.response;
+          const force = -omega * omega * (this.x - this.target) - 2 * this.dampingRatio * omega * this.v;
+          this.v += force * dt;
+          this.x += this.v * dt;
+          if (this.onUpdate) this.onUpdate(this.x);
+          if (Math.abs(this.x - this.target) < 0.08 && Math.abs(this.v) < 0.25) {
+            this.jump(this.target); return;
+          }
+          this.raf = requestAnimationFrame(step);
+        };
+        this.raf = requestAnimationFrame(step);
+      }
+      jump(value) {
+        if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
+        this.x = value; this.target = value; this.v = 0;
+        if (this.onUpdate) this.onUpdate(this.x);
+      }
+    }
+
+    function createIndicator(container, el) {
+      const sx = new Spring(0, 1.0, 0.28);
+      const sw = new Spring(48, 1.0, 0.28);
+      sx.onUpdate = v => { el.style.transform = `translate3d(${v}px, 0, 0)`; };
+      sw.onUpdate = v => { el.style.width = `${Math.max(v, 18)}px`; };
+      return {
+        moveTo(btn, instant = false) {
+          if (!btn || !container.offsetParent) return;
+          const cr = container.getBoundingClientRect();
+          const br = btn.getBoundingClientRect();
+          const left = br.left - cr.left + container.scrollLeft;
+          if (instant) { sx.jump(left); sw.jump(br.width); }
+          else { sx.to(left); sw.to(br.width); }
+        }
+      };
+    }
+
+    let currentRoute = 'about', projFilter = 'All', repoFilter = 'All', courseFilter = 'All';
+    const navInd = createIndicator(document.getElementById('navGroup'), document.getElementById('navIndicator'));
+    let projInd, repoInd, courseInd;
+
+    function navigate(route, opts = {}) {
+      if (!document.getElementById(`view-${route}`)) route = 'about';
+      currentRoute = route;
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('is-active', v.id === `view-${route}`));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.route === route;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+        if (active) requestAnimationFrame(() => navInd.moveTo(b, opts.instant));
+      });
+      document.querySelectorAll('.mobile-link').forEach(b => b.classList.toggle('is-active', b.dataset.route === route));
+      closeMobile();
+      window.location.hash = route === 'about' ? '' : `#/${route}`;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (route === 'projects' && projInd) requestAnimationFrame(() => projInd.moveTo(document.querySelector('#projectFilters .is-active'), true));
+      if (route === 'repositories' && repoInd) requestAnimationFrame(() => repoInd.moveTo(document.querySelector('#repoFilters .is-active'), true));
+      if (route === 'transcripts') requestAnimationFrame(() => {
+        if (courseInd) courseInd.moveTo(document.querySelector('#courseFilters .is-active'), true);
+        renderGpaChart();
+      });
+    }
+
+    /* Renderers */
+    function renderNews() {
+      const html = NEWS.map(n => `<div class="ledger-row"><span class="ledger-date">${n.date}</span><p class="ledger-text">${n.text}</p></div>`).join('');
+      document.getElementById('homeNewsLedger').innerHTML = html;
+      document.getElementById('updatesLedger').innerHTML = html;
+    }
+
+    function renderProjectFilters() {
+      const cats = ['All', ...new Set(PROJECTS.map(p => p.category))];
+      const box = document.getElementById('projectFilters');
+      box.innerHTML = `<div class="seg-indicator" id="projIndicator" aria-hidden="true"></div>` +
+        cats.map(c => `<button class="seg-btn ${c === projFilter ? 'is-active' : ''}" data-cat="${c}">${c === 'All' ? `All (${PROJECTS.length})` : c}</button>`).join('');
+      projInd = createIndicator(box, document.getElementById('projIndicator'));
+      box.querySelectorAll('.seg-btn').forEach(btn => btn.addEventListener('click', () => {
+        projFilter = btn.dataset.cat;
+        box.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        projInd.moveTo(btn);
+        renderProjects();
+      }));
+    }
+
+    function renderProjects() {
+      const list = projFilter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === projFilter);
+      document.getElementById('projectsGrid').innerHTML = list.map(p => `
+        <article class="proj-card" data-open-project="${p.id}" tabindex="0" role="button" aria-label="Inspect architecture for ${p.title}">
+          <div class="proj-art">${p.art}</div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-domain"><span class="led ${p.led}" aria-hidden="true"></span>${p.category}</span>
+              ${p.archived ? '<span class="tag">Archived / unlinked on live site</span>' : ''}
+            </div>
+            <h3>${p.title}</h3>
+            <ul class="proj-list">${p.bullets.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>
+            <div class="tag-list">${p.tags.map(t => `<span class="tag mono">${t}</span>`).join('')}</div>
+            <div class="proj-foot">
+              <span class="text-link">Inspect architecture</span>
+              <a class="btn btn-sm" href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.urlLabel}</a>
+            </div>
+          </div>
+        </article>`).join('');
+      document.querySelectorAll('[data-open-project]').forEach(el => {
+        el.addEventListener('click', () => openProjectSheet(el.dataset.openProject));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectSheet(el.dataset.openProject); } });
+      });
+    }
+
+    function renderRepoFilters() {
+      const groups = ['All', 'DevOps & Cloud', 'Networking', 'AI & Data', 'Storage & Tooling'];
+      const box = document.getElementById('repoFilters');
+      box.innerHTML = `<div class="seg-indicator" id="repoIndicator" aria-hidden="true"></div>` +
+        groups.map(g => `<button class="seg-btn ${g === repoFilter ? 'is-active' : ''}" data-rgroup="${g}">${g}</button>`).join('');
+      repoInd = createIndicator(box, document.getElementById('repoIndicator'));
+      box.querySelectorAll('.seg-btn').forEach(btn => btn.addEventListener('click', () => {
+        repoFilter = btn.dataset.rgroup;
+        box.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        repoInd.moveTo(btn);
+        renderRepos();
+      }));
+    }
+
+    function repoMatches(r, g) {
+      if (g === 'All') return true;
+      if (g === 'DevOps & Cloud') return /DevOps|Observability|Backend/.test(r.category);
+      if (g === 'Networking') return /Networking/.test(r.category);
+      if (g === 'AI & Data') return /AI|Data/.test(r.category);
+      return /Storage|Tooling/.test(r.category);
+    }
+
+    function renderRepos() {
+      const q = document.getElementById('repoSearch').value.trim().toLowerCase();
+      const list = REPOS.filter(r => repoMatches(r, repoFilter) && (!q || `${r.name} ${r.category} ${r.purpose} ${r.cap} ${r.tags.join(' ')}`.toLowerCase().includes(q)));
+      document.getElementById('reposGrid').innerHTML = list.length ? list.map(r => `
+        <article class="repo-card">
+          <div class="proj-meta">
+            <span class="proj-domain"><span class="led ${r.led}" aria-hidden="true"></span>${r.category}</span>
+            ${r.stars ? `<span class="tag mono">${r.stars} star</span>` : `<span class="tag">Utility</span>`}
+          </div>
+          <h3 class="repo-name"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></h3>
+          <p class="repo-copy"><strong>Purpose:</strong> ${r.purpose}</p>
+          <p class="repo-copy"><strong>Capabilities:</strong> ${r.cap}</p>
+          <div class="tag-list" style="margin-top:auto;padding-top:4px">${r.tags.map(t => `<span class="tag mono">${t}</span>`).join('')}</div>
+        </article>`).join('') : `<p style="color:var(--ink-3);grid-column:1/-1">No repositories match "${q}".</p>`;
+    }
+
+    function renderTranscripts() {
+      document.getElementById('matrixGrid').innerHTML = GPA_MATRIX.map(m => `
+        <div class="matrix-tile">
+          <h4>${m.label}</h4>
+          <div class="matrix-num">${m.last2}</div>
+          <div class="matrix-cum">${m.cum}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${m.pct}%;background:${m.color}"></div></div>
+          <span class="tag" style="font-size:0.72rem">${m.standing}</span>
+        </div>`).join('');
+
+      document.getElementById('semesterBody').innerHTML = SEMESTERS.map(s => `
+        <tr>
+          <td><strong>${s.full}</strong></td>
+          <td class="num">${s.cr}</td>
+          <td class="num"><strong>${s.avg.toFixed(2)}</strong></td>
+          <td class="num">${s.pct}</td>
+          <td class="num">${s.wes}</td>
+          <td class="num">${s.omsas}</td>
+        </tr>`).join('');
+
+      const counts = {
+        All: COURSES.length,
+        'AI & Core CS': COURSES.filter(c => c[6]).length,
+        'Spring 2022': COURSES.filter(c => c[1] === 'Spring 2022').length,
+        'Fall 2021': COURSES.filter(c => c[1] === 'Fall 2021').length,
+        'Fall 2020': COURSES.filter(c => c[1] === 'Fall 2020').length,
+        'Summer 2022': COURSES.filter(c => c[1] === 'Summer 2022').length
+      };
+      const fBox = document.getElementById('courseFilters');
+      fBox.innerHTML = `<div class="seg-indicator" id="courseIndicator" aria-hidden="true"></div>` +
+        Object.entries(counts).map(([k, n]) => `<button class="seg-btn ${k === courseFilter ? 'is-active' : ''}" data-cfilter="${k}">${k} (${n})</button>`).join('');
+      courseInd = createIndicator(fBox, document.getElementById('courseIndicator'));
+      fBox.querySelectorAll('.seg-btn').forEach(btn => btn.addEventListener('click', () => {
+        courseFilter = btn.dataset.cfilter;
+        fBox.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        courseInd.moveTo(btn);
+        renderCourses();
+      }));
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const q = document.getElementById('courseSearch').value.trim().toLowerCase();
+      const rows = COURSES.filter(c => {
+        const ok = courseFilter === 'All' || (courseFilter === 'AI & Core CS' ? c[6] : c[1] === courseFilter);
+        return ok && (!q || c[0].toLowerCase().includes(q) || c[1].toLowerCase().includes(q));
+      });
+      document.getElementById('coursesBody').innerHTML = rows.map(c => {
+        const g = parseFloat(c[4]);
+        const cls = g >= 17 ? 'tag-g' : g >= 14 ? 'tag-b' : 'tag-r';
+        return `<tr>
+          <td><strong>${c[0]}</strong>${c[6] ? ' <span class="tag" style="padding:1px 6px;font-size:0.68rem;margin-left:4px">Core</span>' : ''}</td>
+          <td>${c[1]}</td>
+          <td style="color:var(--ink-3)">${c[2]}</td>
+          <td class="num">${c[3]}</td>
+          <td class="num"><strong>${c[4]}</strong></td>
+          <td><span class="tag ${cls} mono" style="padding:2px 7px">${c[5]}</span></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('courseCount').textContent = `Showing ${rows.length} of ${COURSES.length} courses.`;
+    }
+
+    function renderGpaChart() {
+      const shell = document.getElementById('gpaChartShell');
+      const tip = document.getElementById('chartTip');
+      const prev = shell.querySelector('svg');
+      if (prev) prev.remove();
+
+      const w = Math.max(Math.round(shell.clientWidth || 780), 300);
+      const narrow = w < 480;
+      const h = narrow ? 225 : 246;
+      const padL = narrow ? 32 : 44, padR = narrow ? 22 : 28, padT = 24, padB = 34;
+      const minY = 10, maxY = 20;
+      const pts = SEMESTERS.map((s, i) => ({
+        x: padL + (i / (SEMESTERS.length - 1)) * (w - padL - padR),
+        y: padT + (1 - (s.avg - minY) / (maxY - minY)) * (h - padT - padB),
+        s
+      }));
+      const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const area = `${line} L${pts[pts.length - 1].x},${h - padB} L${pts[0].x},${h - padB} Z`;
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="var(--ink)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${[10, 12.5, 15, 17.5, 20].map(v => {
+          const gy = padT + (1 - (v - minY) / (maxY - minY)) * (h - padT - padB);
+          return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="var(--line)" stroke-dasharray="3 3"/>
+                  <text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="var(--ink-3)" font-size="${narrow ? 9 : 11}" font-family="Geist Mono,monospace">${v}</text>`;
+        }).join('')}
+        <path d="${area}" fill="url(#areaG)"/>
+        <path d="${line}" fill="none" stroke="var(--ink)" stroke-width="${narrow ? 2 : 2.2}" stroke-linejoin="round" stroke-linecap="round"/>
+        ${pts.map((p, i) => {
+          const dotColor = p.s.avg >= 17 ? 'var(--rgb-g)' : p.s.avg >= 14 ? 'var(--rgb-b)' : 'var(--rgb-r)';
+          return `<g class="cnode" data-idx="${i}" style="cursor:pointer">
+            <circle cx="${p.x}" cy="${p.y}" r="18" fill="transparent"/>
+            <circle cx="${p.x}" cy="${p.y}" r="${narrow ? 4.5 : 5.5}" fill="var(--bg)" stroke="${dotColor}" stroke-width="2.5"/>
+            <text x="${p.x}" y="${p.y - 15}" text-anchor="middle" fill="var(--ink)" font-size="${narrow ? 9.5 : 11}" font-weight="600" font-family="Geist Mono,monospace">${p.s.avg.toFixed(2)}</text>
+            <text x="${p.x}" y="${h - 10}" text-anchor="middle" fill="var(--ink-2)" font-size="${narrow ? 8.5 : 11}" font-family="Geist,sans-serif">${narrow ? p.s.id.replace(' 20', " '") : p.s.id}</text>
+          </g>`;
+        }).join('')}`;
+      shell.prepend(svg);
+      svg.querySelectorAll('.cnode').forEach(node => {
+        const show = () => {
+          const p = pts[Number(node.dataset.idx)];
+          const r = shell.getBoundingClientRect();
+          tip.style.left = `${(p.x / w) * r.width}px`;
+          tip.style.top = `${(p.y / h) * r.height}px`;
+          tip.innerHTML = `<strong>${p.s.id}</strong> (${p.s.cr} cr)<br/>Average: <strong>${p.s.avg}/20</strong> (${p.s.pct})<br/>WES ${p.s.wes}, OMSAS ${p.s.omsas}`;
+          tip.classList.add('is-on');
+        };
+        node.addEventListener('pointerenter', show);
+        node.addEventListener('click', show);
+        node.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+      });
+    }
+
+    /* Draggable Physics Sheet */
+    const sheet = document.getElementById('detailSheet');
+    const sheetScrim = document.getElementById('sheetScrim');
+    const sheetHandle = document.getElementById('sheetHandle');
+    const stage = document.getElementById('appStage');
+    const sheetY = new Spring(900, 0.88, 0.32);
+    let sheetOpen = false;
+    sheetY.onUpdate = y => { sheet.style.transform = `translate3d(-50%, ${y}px, 0)`; };
+
+    function rubberband(over, dim, c = 0.55) { return (over * dim * c) / (dim + c * Math.abs(over)); }
+    function project(v, d = 0.996) { return (v / 1000) * d / (1 - d); }
+
+    function openSheet(badge, html) {
+      document.getElementById('sheetBadge').innerHTML = badge;
+      document.getElementById('sheetBody').innerHTML = html;
+      sheetOpen = true;
+      sheet.classList.add('is-open');
+      sheetScrim.classList.add('is-open');
+      stage.classList.add('is-recessed');
+      sheetY.jump(sheet.offsetHeight || 620);
+      requestAnimationFrame(() => sheetY.to(0, { dampingRatio: 0.92, response: 0.34 }));
+    }
+    function closeSheet(v = 0) {
+      sheetOpen = false;
+      sheetScrim.classList.remove('is-open');
+      stage.classList.remove('is-recessed');
+      sheetY.to((sheet.offsetHeight || 620) + 40, { dampingRatio: 1.0, response: 0.26, velocity: v });
+      setTimeout(() => { if (!sheetOpen) sheet.classList.remove('is-open'); }, 300);
+    }
+    function openProjectSheet(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      openSheet(`<span class="led ${p.led}"></span>${p.category}`, `
+        <h2 id="sheetTitle">${p.title}</h2>
+        <p style="margin:0;color:var(--ink-2)">${p.detail.subtitle}</p>
+        <div class="sheet-art">${p.art}</div>
+        <div class="sheet-block"><h4>System architecture & overview</h4><p>${p.detail.overview}</p></div>
+        <div class="sheet-block"><h4>Key engineering features</h4><ul>${p.detail.features.map(f => `<li>${f}</li>`).join('')}</ul></div>
+        <div class="sheet-block"><h4>Tech stack</h4><div class="tag-list">${p.detail.stack.map(t => `<span class="tag mono">${t}</span>`).join('')}</div></div>
+        <div class="sheet-block" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)">
+          <a class="btn btn-blue" href="${p.url}" target="_blank" rel="noopener">Open ${p.urlLabel}</a>
+          <button class="btn" onclick="closeSheet()">Close</button>
+        </div>`);
+    }
+    function openPdfPreview(title, url) {
+      openSheet(`<span class="led led-b"></span>PDF preview`, `
+        <h2 id="sheetTitle">${title}</h2>
+        <p style="margin:0 0 14px;color:var(--ink-2)">Embedded document viewer with direct download fallback.</p>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)">
+          <iframe src="${url}" title="${title}" style="width:100%;height:420px;border:0"></iframe>
+        </div>
+        <div class="sheet-block"><a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">Open PDF in new tab</a></div>`);
+    }
+
+    let drag = null;
+    sheetHandle.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      sheetHandle.setPointerCapture(e.pointerId);
+      drag = { y0: e.clientY, s0: sheetY.x, h: [{ y: e.clientY, t: performance.now() }] };
+    });
+    sheetHandle.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const raw = drag.s0 + (e.clientY - drag.y0);
+      sheetY.jump(raw < 0 ? rubberband(raw, 280, 0.55) : raw);
+      drag.h.push({ y: e.clientY, t: performance.now() });
+      if (drag.h.length > 5) drag.h.shift();
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      const a = drag.h[0], b = drag.h[drag.h.length - 1];
+      const v = (b.y - a.y) / Math.max((b.t - a.t) / 1000, 0.016);
+      const proj = sheetY.x + project(v);
+      drag = null;
+      if (proj > 190) closeSheet(v);
+      else sheetY.to(0, { dampingRatio: 0.85, response: 0.32, velocity: v });
+    };
+    sheetHandle.addEventListener('pointerup', endDrag);
+    sheetHandle.addEventListener('pointercancel', endDrag);
+    sheetScrim.addEventListener('click', () => closeSheet());
+    document.getElementById('sheetCloseBtn').addEventListener('click', () => closeSheet());
+    document.getElementById('previewTranscriptBtn').addEventListener('click', () => openPdfPreview('Last 2 years unofficial transcript', 'assets/pdf/Yousef_Akbari_Last_2_Years_Transcript.pdf'));
+
+    /* Command Palette */
+    const cmdScrim = document.getElementById('cmdScrim');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+    const CMD = [
+      { g: 'Pages', t: 'About', s: 'Overview and production metrics', run: () => navigate('about') },
+      { g: 'Pages', t: 'Curriculum Vitae', s: 'Experience, education, skills', run: () => navigate('cv') },
+      { g: 'Pages', t: 'Featured Projects', s: '4 projects with architecture sheets', run: () => navigate('projects') },
+      { g: 'Pages', t: 'Repositories', s: '10 GitHub repositories', run: () => navigate('repositories') },
+      { g: 'Pages', t: 'Transcripts', s: 'GPA chart, matrix, 29 courses', run: () => navigate('transcripts') },
+      { g: 'Pages', t: 'Updates', s: 'Announcements', run: () => navigate('updates') },
+      ...PROJECTS.map(p => ({ g: 'Projects', t: p.title, s: p.category, run: () => { navigate('projects'); setTimeout(() => openProjectSheet(p.id), 60); } })),
+      ...REPOS.map(r => ({ g: 'Repositories', t: r.name, s: r.category, run: () => window.open(r.url, '_blank', 'noopener') })),
+      { g: 'Actions', t: 'Switch dark / light theme', s: 'Matte gray or crisp white', run: () => toggleTheme() },
+      { g: 'Actions', t: 'Copy email address', s: 'usfakbari@gmail.com', run: () => copyEmail() },
+      { g: 'Actions', t: 'Download resume PDF', s: 'Opens live PDF', run: () => window.open('assets/pdf/Yousef_Akbari_Resume.pdf', '_blank', 'noopener') }
+    ];
+    function openCmd() { cmdScrim.classList.add('is-open'); cmdInput.value = ''; renderCmd(''); setTimeout(() => cmdInput.focus(), 20); }
+    function closeCmd() { cmdScrim.classList.remove('is-open'); }
+    function renderCmd(q) {
+      const term = q.trim().toLowerCase();
+      const hits = CMD.filter(i => !term || `${i.g} ${i.t} ${i.s}`.toLowerCase().includes(term));
+      const groups = [...new Set(hits.map(i => i.g))];
+      cmdList.innerHTML = groups.length ? groups.map(g => `<div class="cmd-group">${g}</div>` +
+        hits.filter(i => i.g === g).map(i => `<button class="cmd-item" data-idx="${hits.indexOf(i)}"><div><div class="cmd-title">${i.t}</div><div class="cmd-sub">${i.s}</div></div><span class="tag mono" style="font-size:0.66rem">Open</span></button>`).join('')).join('')
+        : `<p style="padding:18px;text-align:center;color:var(--ink-3);font-size:0.86rem">No matches for "${q}".</p>`;
+      cmdList.querySelectorAll('.cmd-item').forEach(b => b.addEventListener('click', () => { closeCmd(); hits[Number(b.dataset.idx)].run(); }));
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      toast(next === 'dark' ? 'Dark gray mode active' : 'White and gray mode active');
+    }
+    function copyEmail() {
+      navigator.clipboard?.writeText('usfakbari@gmail.com').then(() => toast('Copied usfakbari@gmail.com')).catch(() => toast('usfakbari@gmail.com'));
+    }
+    let tt;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('is-show');
+      clearTimeout(tt); tt = setTimeout(() => el.classList.remove('is-show'), 1800);
+    }
+    function openMobile() { document.getElementById('mobileDrawer').classList.add('is-open'); document.getElementById('mobileScrim').classList.add('is-open'); document.getElementById('menuToggle').setAttribute('aria-expanded', 'true'); }
+    function closeMobile() { document.getElementById('mobileDrawer').classList.remove('is-open'); document.getElementById('mobileScrim').classList.remove('is-open'); document.getElementById('menuToggle').setAttribute('aria-expanded', 'false'); }
+
+    document.querySelectorAll('[data-route]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.route)));
+    document.querySelectorAll('[data-jump-project]').forEach(el => el.addEventListener('click', () => { projFilter = el.dataset.jumpProject; renderProjectFilters(); renderProjects(); navigate('projects'); }));
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('cmdOpenBtn').addEventListener('click', openCmd);
+    cmdScrim.addEventListener('click', e => { if (e.target === cmdScrim) closeCmd(); });
+    cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+    document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mobileDrawer').classList.contains('is-open') ? closeMobile() : openMobile());
+    document.getElementById('mobileScrim').addEventListener('click', closeMobile);
+    document.getElementById('repoSearch').addEventListener('input', renderRepos);
+    document.getElementById('courseSearch').addEventListener('input', renderCourses);
+    document.getElementById('backTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', () => document.getElementById('backTopBtn').classList.toggle('is-visible', window.scrollY > 360), { passive: true });
+    window.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdScrim.classList.contains('is-open') ? closeCmd() : openCmd(); }
+      if (e.key === 'Escape') { closeCmd(); if (sheetOpen) closeSheet(); closeMobile(); }
+    });
+    window.addEventListener('resize', () => {
+      navInd.moveTo(document.querySelector('.nav-btn.is-active'), true);
+      if (projInd && currentRoute === 'projects') projInd.moveTo(document.querySelector('#projectFilters .is-active'), true);
+      if (repoInd && currentRoute === 'repositories') repoInd.moveTo(document.querySelector('#repoFilters .is-active'), true);
+      if (courseInd && currentRoute === 'transcripts') { courseInd.moveTo(document.querySelector('#courseFilters .is-active'), true); renderGpaChart(); }
+    });
+
+    renderNews(); renderProjectFilters(); renderProjects(); renderRepoFilters(); renderRepos(); renderTranscripts();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('theme') === 'light' || params.get('theme') === 'dark') document.documentElement.dataset.theme = params.get('theme');
+    navigate(params.get('page') || window.location.hash.replace(/^#\/?/, '') || 'about', { instant: true });
+    if (params.get('sheet')) setTimeout(() => openProjectSheet(params.get('sheet')), 60);
+    if (params.get('cmd') === '1') setTimeout(() => openCmd(), 60);
+    requestAnimationFrame(() => navInd.moveTo(document.querySelector('.nav-btn.is-active'), true));
+  </script>
+</body>
+</html>

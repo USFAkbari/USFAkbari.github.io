@@ -958,6 +958,17 @@
     .sheet-handle:active { cursor: grabbing; }
     .grabber { width: 38px; height: 4px; border-radius: 99px; background: var(--line-strong); }
     .sheet-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .contact-lead { margin: 0 0 18px; color: var(--ink-2); }
+    .contact-lead a { color: var(--ink); text-decoration: underline; }
+    .contact-form { display: grid; gap: 12px; max-width: 520px; }
+    .contact-form label { display: grid; gap: 6px; font-size: 0.85rem; color: var(--ink-2); }
+    .contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 9px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; }
+    .contact-form textarea { resize: vertical; }
+    .contact-form [aria-invalid="true"] { border-color: var(--rgb-r); }
+    .contact-form .btn { justify-self: start; }
+    .contact-form .btn:disabled { opacity: 0.6; }
+    .contact-status { margin: 0; min-height: 1.4em; font-size: 0.85rem; color: var(--ink-2); }
+    .contact-form .contact-trap { position: absolute; left: -9999px; }
     .sheet-body { padding: 24px 28px 34px; overflow-y: auto; }
     .sheet-body h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
     .sheet-art {
@@ -1194,7 +1205,7 @@
               <button class="btn btn-primary" data-route="cv">View full CV</button>
               <a class="btn" href="assets/pdf/Yousef_Akbari_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
               <button class="btn" data-route="projects">Featured projects</button>
-              <a class="btn" href="mailto:usfakbari@gmail.com">Contact directly</a>
+              <button class="btn" type="button" data-contact="hero">Contact me</button>
             </div>
             <div class="hero-meta">
               <button class="meta-link" id="copyEmailBtn" title="Copy email address">
@@ -1365,6 +1376,7 @@
             <a class="meta-link" href="mailto:usfakbari@gmail.com">usfakbari@gmail.com</a>
             <a class="meta-link" href="https://linkedin.com/in/yousefakbari" target="_blank" rel="noopener">linkedin.com/in/yousefakbari</a>
             <a class="meta-link" href="https://github.com/USFAkbari" target="_blank" rel="noopener">github.com/USFAkbari</a>
+            <button class="btn btn-sm" type="button" data-contact="cv">Contact me</button>
           </div>
         </div>
 
@@ -1746,6 +1758,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="contact.js"></script>
   <script>
     /* =========================================================================
        DATA — Complete verbatim content from usfakbari.github.io
@@ -2343,6 +2356,7 @@
       ...PROJECTS.map(p => ({ g: 'Projects', t: p.title, s: p.category, run: () => { navigate('projects'); setTimeout(() => openProjectSheet(p.id), 60); } })),
       ...REPOS.map(r => ({ g: 'Repositories', t: r.name, s: r.category, run: () => window.open(r.url, '_blank', 'noopener') })),
       { g: 'Actions', t: 'Switch dark / light theme', s: 'Matte gray or crisp white', run: () => toggleTheme() },
+      { g: 'Actions', t: 'Contact me', s: 'Send a message', run: () => openContact('palette') },
       { g: 'Actions', t: 'Copy email address', s: 'usfakbari@gmail.com', run: () => copyEmail() },
       { g: 'Actions', t: 'Download resume PDF', s: 'Opens live PDF', run: () => window.open('assets/pdf/Yousef_Akbari_Resume.pdf', '_blank', 'noopener') }
     ];

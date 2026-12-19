@@ -1,5 +1,5 @@
 // Contact form and contact-button tracking. See apps-script/README.md.
-const CONTACT_ENDPOINT = ''; // The Apps Script web app URL ending in /exec.
+const CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxLdG8zGs1v2iSindqB6Q8I-LiwIMrzML6IQrzLOo9zFr785m1VHhNYPcrNnohhx4LBcA/exec';
 
 function validateContact(fields) {
   const value = (key) => String(fields[key] || '').trim();

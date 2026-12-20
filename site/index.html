@@ -447,22 +447,45 @@
        HOME — HERO, SPEC LEDGER, FOCUS GRID, HIGHLIGHTS, UPDATES
        ========================================================================= */
     .hero {
-      padding: 60px 0 52px;
       border-bottom: 1px solid var(--line);
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) 232px;
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) 440px 190px;
+      grid-template-areas: "info stage notes";
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-info { grid-area: info; padding: 40px 0; }
+    .hero-stage { grid-area: stage; position: relative; align-self: end; }
+    .hero-stage img { display: block; width: 100%; height: auto; }
+    /* Fades the suit into the page so the name stays readable in both themes. */
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, var(--bg) 92%);
     }
     .hero-h1 {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 14px;
       margin: 0;
-      font-size: clamp(2.6rem, 5.4vw, 4.1rem);
-      font-weight: 600;
+      font-size: clamp(3.2rem, 14vw, 5.6rem);
+      font-weight: 700;
       letter-spacing: -0.045em;
-      line-height: 1.0;
+      line-height: 0.92;
+      text-transform: uppercase;
+      text-shadow: 0 2px 24px var(--bg);
     }
+    .hero-h1 span { display: block; }
+    .hero-h1 span + span { text-align: right; }
+    .hero-notes { grid-area: notes; display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; text-align: right; }
+    .hero-notes strong { display: block; font-size: 0.92rem; line-height: 1.3; text-transform: uppercase; }
+    .hero-notes strong::before { content: ""; display: block; width: 24px; height: 2px; margin: 0 0 10px auto; background: var(--rgb-r); }
+    .hero-notes li:nth-child(2) strong::before { background: var(--rgb-g); }
+    .hero-notes li:nth-child(3) strong::before { background: var(--rgb-b); }
+    .hero-notes span { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--ink-2); }
     .hero-role {
-      margin: 14px 0 18px;
+      margin: 0 0 14px;
       font-size: 1.15rem;
       font-weight: 450;
       color: var(--ink-2);
@@ -506,40 +529,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .portrait-col { display: flex; flex-direction: column; gap: 10px; }
-    .portrait-frame {
-      width: 100%;
-      aspect-ratio: 1 / 1.04;
-      border-radius: var(--r-panel);
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-    }
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      filter: contrast(1.04);
-    }
-    .portrait-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
     .availability {
       display: flex;
       flex-direction: column;
       gap: 4px;
       font-size: 0.8rem;
       color: var(--ink-2);
-      padding-top: 2px;
+      margin-top: 22px;
     }
     .availability-row { display: inline-flex; align-items: center; gap: 8px; }
 
@@ -1101,12 +1097,20 @@
       .kpi-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
       .kpi-cell:nth-child(3) { padding-left: 0; }
     }
+    @media (max-width: 1100px) and (min-width: 841px) {
+      .hero { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "info stage" "notes notes"; row-gap: 0; }
+      .hero-notes { grid-template-columns: repeat(3, 1fr); padding: 24px 0 32px; border-top: 1px solid var(--line); text-align: left; }
+      .hero-notes strong::before { margin-left: 0; }
+    }
     @media (max-width: 840px) {
       .nav-group, .kbd-text { display: none; }
       .menu-toggle { display: inline-flex; }
       .mobile-scrim, .mobile-drawer { display: flex; }
-      .hero { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 36px; }
-      .portrait-col { order: -1; max-width: 210px; }
+      .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "info" "notes"; gap: 0; padding-bottom: 32px; }
+      .hero-stage { width: 100%; max-width: 440px; justify-self: center; }
+      .hero-info { padding: 24px 0 32px; }
+      .hero-notes { text-align: left; gap: 20px; }
+      .hero-notes strong::before { margin-left: 0; }
       .split-ledger { grid-template-columns: 1fr; gap: 32px; }
       .split-col-l { padding-right: 0; border-right: 0; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
       .split-col-r { padding-left: 0; }
@@ -1195,8 +1199,12 @@
       <!-- ======================== 1. ABOUT ======================== -->
       <section class="view is-active" id="view-about" aria-label="About Yousef Akbari">
         <div class="hero">
-          <div class="hero-enter">
-            <h1 class="hero-h1">Yousef Akbari</h1>
+          <div class="hero-stage hero-enter">
+            <img src="assets/img/hero.webp" width="864" height="1080" alt="Portrait of Yousef Akbari in a black three-piece suit and sunglasses" />
+            <h1 class="hero-h1"><span>Yousef </span><span>Akbari</span></h1>
+          </div>
+
+          <div class="hero-info hero-enter hero-enter-2">
             <p class="hero-role">DevOps engineer and product manager</p>
             <p class="hero-copy">
               DevOps engineer with 2.5+ years of production experience running VMware ESXi, Docker, and Linux infrastructure for a platform with 100,000+ registered users. Currently deploying face and license plate recognition services on GPU servers.
@@ -1221,18 +1229,17 @@
                 LinkedIn
               </a>
             </div>
-          </div>
-
-          <div class="portrait-col hero-enter hero-enter-2">
-            <div class="portrait-frame">
-              <img src="assets/img/prof_pic.jpg" alt="Yousef Akbari" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">YA</div>
-            </div>
             <div class="availability">
               <span class="availability-row"><span class="led led-g" aria-hidden="true"></span>Open to relocation</span>
               <span style="padding-left:15px;color:var(--ink-3)">Mashhad, Iran</span>
             </div>
           </div>
+
+          <ul class="hero-notes hero-enter hero-enter-2">
+            <li><strong>Automate everything</strong><span>Pipelines over manual steps.</span></li>
+            <li><strong>Infrastructure as code</strong><span>Versioned, reviewed, repeatable.</span></li>
+            <li><strong>Observe &amp; improve</strong><span>Measure first, then fix.</span></li>
+          </ul>
         </div>
 
         <!-- Open Spec Ledger -->

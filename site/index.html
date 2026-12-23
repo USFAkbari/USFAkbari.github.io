@@ -631,6 +631,10 @@
     }
     .ledger-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3); }
     .ledger-text { margin: 0; font-size: 0.9rem; color: var(--ink-2); line-height: 1.58; max-width: 70ch; }
+    .ledger-text a { color: var(--ink); text-underline-offset: 3px; }
+    .ledger-text .text-link { font-size: inherit; }
+    .ledger-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; margin-right: 8px; vertical-align: 1px; }
+    .ledger-detail { display: block; font-size: 0.84rem; color: var(--ink-3); margin-top: 2px; }
 
     /* =========================================================================
        CV VIEW (Flat Swiss Ledger)
@@ -1405,7 +1409,7 @@
                 <h3>DevOps Engineer & Product Manager</h3>
                 <span class="cv-date">Oct 2026 – Present</span>
               </div>
-              <div class="cv-org">Bina Ofogh Nazer (Titek), Iran</div>
+              <div class="cv-org">Bina Ofogh Nazer (Titek), Mashhad, Iran</div>
               <ul class="cv-bullets">
                 <li>Deploy containerized face detection, face recognition, and license plate recognition services with Docker for an intelligent video surveillance (CCTV) product.</li>
                 <li>Maintain the GPU servers that run model inference, and handle monitoring and CI/CD for the production vision services.</li>
@@ -1514,6 +1518,11 @@
               <ul class="cv-bullets" style="font-size:0.87rem">
                 <li>Crash Course on Python, Google / Coursera <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
                 <li>Using Python to Interact with the OS, Google / Coursera <span class="tag" style="padding:1px 6px;font-size:0.7rem">In progress</span></li>
+                <li>Claude 101, Claude Academy <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
+                <li>Claude Code in Action, Claude Academy <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
+                <li>Analyzing and Visualizing Data with Microsoft Power BI <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
+                <li>Google Sheets Essentials <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
+                <li>HTML <span class="tag tag-g" style="padding:1px 6px;font-size:0.7rem">Completed</span></li>
               </ul>
             </div>
             <div class="cv-sub">
@@ -1711,13 +1720,13 @@
         <div class="page-head">
           <div>
             <h1>Updates</h1>
-            <p>News and announcements.</p>
+            <p>News, job changes and GitHub activity, updated automatically. <span id="feedUpdated"></span></p>
           </div>
         </div>
         <div class="band">
           <div class="split-ledger">
             <div class="split-col-l">
-              <h2 class="sub-h">News announcements</h2>
+              <h2 class="sub-h">Latest first</h2>
               <div class="row-ledger" id="updatesLedger"></div>
             </div>
           </div>
@@ -1971,11 +1980,9 @@
       ['Familiarity with Sacred Defense', 'Fall 2022', 'Theoretical', '2.0', '17.50', 'A (3.9)', false]
     ];
 
-    const NEWS = [
-      { date: 'Sep 09, 2026', text: 'Launched my personal website.' },
-      { date: 'Jan 01, 2025', text: 'Joined Khademan Emam Zaman (shamim313.com) as Systems and DevOps Engineer, managing multi-node VMware ESXi environments and Docker containerization for a platform serving 100,000+ users.' },
-      { date: 'Apr 01, 2024', text: 'Started my DevOps role at Part Software Group, managing 200+ VMs across dev, staging, QA, and production environments in Mashhad, Iran.' }
-    ];
+    // Updates come from data/updates.json, rebuilt daily by scripts/update-feed.mjs
+    // (GitHub activity + resume changes + hand-written entries).
+    const FEED_URL = 'data/updates.json';
 
     /* =========================================================================
        SPRING ENGINE (user-action physics: nav, segmented filters, draggable sheet)
@@ -2061,10 +2068,44 @@
     }
 
     /* Renderers */
-    function renderNews() {
-      const html = NEWS.map(n => `<div class="ledger-row"><span class="ledger-date">${n.date}</span><p class="ledger-text">${n.text}</p></div>`).join('');
-      document.getElementById('homeNewsLedger').innerHTML = html;
-      document.getElementById('updatesLedger').innerHTML = html;
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const SOURCE_LABEL = { github: 'GitHub', resume: 'CV', manual: '' };
+    function feedDate(e) {
+      const d = new Date(`${e.date}T00:00:00Z`);
+      if (Number.isNaN(d.getTime())) return esc(e.date);
+      const opts = e.precision === 'month' ? { month: 'short', year: 'numeric' } : { month: 'short', day: '2-digit', year: 'numeric' };
+      return d.toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
+    }
+    function feedLink(l) {
+      if (!l || !l.url) return '';
+      if (l.url.startsWith('#/')) return ` <button class="text-link" data-route="${esc(l.url.slice(2))}">${esc(l.label)}</button>`;
+      if (!/^https:\/\//.test(l.url)) return '';
+      return ` <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
+    }
+    function feedRow(e) {
+      const tag = SOURCE_LABEL[e.source] ? `<span class="ledger-tag">${SOURCE_LABEL[e.source]}</span>` : '';
+      const detail = e.detail ? `<span class="ledger-detail">${esc(e.detail)}</span>` : '';
+      return `<div class="ledger-row"><span class="ledger-date">${feedDate(e)}</span><p class="ledger-text">${tag}${esc(e.text)}${feedLink(e.link)}${detail}</p></div>`;
+    }
+    function fillLedger(id, entries, empty) {
+      const box = document.getElementById(id);
+      box.innerHTML = entries.length ? entries.map(feedRow).join('') : `<div class="ledger-row"><span class="ledger-date">—</span><p class="ledger-text">${empty}</p></div>`;
+      box.querySelectorAll('[data-route]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.route)));
+    }
+    async function renderNews() {
+      try {
+        const res = await fetch(FEED_URL, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(res.status);
+        const feed = await res.json();
+        const entries = (feed.entries || []).filter(e => !e.hidden);
+        fillLedger('homeNewsLedger', entries.slice(0, 4), 'No updates yet.');
+        fillLedger('updatesLedger', entries, 'No updates yet.');
+        const stamp = document.getElementById('feedUpdated');
+        if (stamp && feed.updated) stamp.textContent = `Last checked ${feedDate({ date: feed.updated.slice(0, 10) })}.`;
+      } catch {
+        fillLedger('homeNewsLedger', [], 'Updates could not be loaded.');
+        fillLedger('updatesLedger', [], 'Updates could not be loaded.');
+      }
     }
 
     function renderProjectFilters() {

@@ -1,0 +1,45 @@
+{
+  "updated": "2026-12-23T04:06:36.412Z",
+  "entries": [
+    {
+      "id": "resume-update-2026-12-22",
+      "date": "2026-12-22",
+      "source": "resume",
+      "kind": "cv",
+      "text": "Updated my CV.",
+      "link": {
+        "label": "View CV",
+        "url": "#/cv"
+      }
+    },
+    {
+      "id": "resume-job-bina-ofogh-nazer-titek-2026-10",
+      "date": "2026-10-01",
+      "precision": "month",
+      "source": "resume",
+      "kind": "job",
+      "text": "Joined Bina Ofogh Nazer (Titek) as DevOps Engineer & Product Manager, Iran."
+    },
+    {
+      "id": "manual-site-launch",
+      "date": "2026-09-09",
+      "source": "manual",
+      "kind": "site",
+      "text": "Launched my personal website."
+    },
+    {
+      "id": "manual-khademan",
+      "date": "2025-01-01",
+      "source": "manual",
+      "kind": "job",
+      "text": "Joined Khademan Emam Zaman (shamim313.com) as Systems and DevOps Engineer, managing multi-node VMware ESXi environments and Docker containerization for a platform serving 100,000+ users."
+    },
+    {
+      "id": "manual-part",
+      "date": "2024-04-01",
+      "source": "manual",
+      "kind": "job",
+      "text": "Started my DevOps role at Part Software Group, managing 200+ VMs across dev, staging, QA, and production environments in Mashhad, Iran."
+    }
+  ]
+}

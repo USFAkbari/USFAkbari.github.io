@@ -3,16 +3,19 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  schedule:
+    # Every day at 05:30 UTC (09:00 in Tehran): refresh the Updates feed.
+    - cron: '30 5 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # commit the refreshed site/data/updates.json
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -25,7 +28,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Refresh updates feed (GitHub activity + resume)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/update-feed.mjs
       - run: node --test
+      - name: Save the feed
+        run: |
+          if git diff --quiet -- site/data/updates.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/updates.json
+          git commit -m "chore: refresh updates feed"
+          git pull --rebase --quiet origin main
+          git push
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

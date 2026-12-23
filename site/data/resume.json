@@ -212,13 +212,35 @@
   "certificates": [
     {
       "name": "Crash Course on Python",
-      "issuer": "Google / Coursera",
-      "status": "completed"
+      "status": "completed",
+      "issuer": "Google / Coursera"
     },
     {
       "name": "Using Python to Interact with the Operating System",
-      "issuer": "Google / Coursera",
-      "status": "in progress"
+      "status": "in progress",
+      "issuer": "Google / Coursera"
+    },
+    {
+      "name": "Claude 101",
+      "status": "completed",
+      "issuer": "Claude Academy"
+    },
+    {
+      "name": "Claude Code in Action",
+      "status": "completed",
+      "issuer": "Claude Academy"
+    },
+    {
+      "name": "Analyzing and Visualizing Data with Microsoft Power BI",
+      "status": "completed"
+    },
+    {
+      "name": "Google Sheets Essentials",
+      "status": "completed"
+    },
+    {
+      "name": "HTML",
+      "status": "completed"
     }
   ],
   "languages": [
@@ -238,6 +260,6 @@
   ],
   "meta": {
     "canonical": "https://usfakbari.github.io/resume.json",
-    "lastModified": "2026-12-22T22:55:08-05:00"
+    "lastModified": "2026-12-23T04:18:17+00:00"
   }
 }

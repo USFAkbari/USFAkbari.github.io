@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:26:37.109Z",
+  "updated": "2026-12-27T05:21:09.394Z",
   "entries": [
     {
       "id": "resume-update-2026-12-23",
@@ -24,6 +24,22 @@
       }
     },
     {
+      "id": "manual-cert-2026-12-claude-academy",
+      "date": "2026-12-01",
+      "precision": "month",
+      "source": "manual",
+      "kind": "certificate",
+      "text": "Earned three Claude Academy certificates from Anthropic: Claude Code in Action, AI Fluency: Framework and Foundations, and Claude 101."
+    },
+    {
+      "id": "manual-cert-2026-12-linux-foundation",
+      "date": "2026-12-01",
+      "precision": "month",
+      "source": "manual",
+      "kind": "certificate",
+      "text": "Earned three certificates from The Linux Foundation: Secure AI/ML-Driven Software Development (LFEL1012), Migrating AI Workflows Across Platforms (LFEL1008), and Introduction to DevOps and Site Reliability Engineering (LFS162)."
+    },
+    {
       "id": "resume-job-bina-ofogh-nazer-titek-2026-10",
       "date": "2026-10-01",
       "precision": "month",
@@ -37,6 +53,22 @@
       "source": "manual",
       "kind": "site",
       "text": "Launched my personal website."
+    },
+    {
+      "id": "manual-cert-2025-10-faradars",
+      "date": "2025-10-01",
+      "precision": "month",
+      "source": "manual",
+      "kind": "certificate",
+      "text": "Earned two certificates from FaraDars: Analyzing and Visualizing Data with Microsoft Power BI, and Mastering Text Rewriting and Paraphrasing for Academic and Professional Writing."
+    },
+    {
+      "id": "manual-cert-2025-09-faradars",
+      "date": "2025-09-01",
+      "precision": "month",
+      "source": "manual",
+      "kind": "certificate",
+      "text": "Earned the Google Sheets Essentials certificate from FaraDars."
     },
     {
       "id": "manual-khademan",

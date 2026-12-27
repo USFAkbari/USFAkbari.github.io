@@ -211,36 +211,74 @@
   ],
   "certificates": [
     {
+      "name": "LFEL1012: Secure AI/ML-Driven Software Development",
+      "status": "completed",
+      "issuer": "The Linux Foundation",
+      "date": "2026-12"
+    },
+    {
+      "name": "LFEL1008: Migrating AI Workflows Across Platforms",
+      "status": "completed",
+      "issuer": "The Linux Foundation",
+      "date": "2026-12"
+    },
+    {
+      "name": "LFS162: Introduction to DevOps and Site Reliability Engineering",
+      "status": "completed",
+      "issuer": "The Linux Foundation",
+      "date": "2026-12"
+    },
+    {
+      "name": "Claude Code in Action",
+      "status": "completed",
+      "issuer": "Anthropic (Claude Academy)",
+      "date": "2026-12"
+    },
+    {
+      "name": "AI Fluency: Framework and Foundations",
+      "status": "completed",
+      "issuer": "Anthropic (Claude Academy)",
+      "date": "2026-12"
+    },
+    {
+      "name": "Claude 101",
+      "status": "completed",
+      "issuer": "Anthropic (Claude Academy)",
+      "date": "2026-12"
+    },
+    {
+      "name": "Mastering Text Rewriting and Paraphrasing for Academic and Professional Writing",
+      "status": "completed",
+      "issuer": "FaraDars",
+      "date": "2025-10"
+    },
+    {
+      "name": "Analyzing and Visualizing Data with Microsoft Power BI",
+      "status": "completed",
+      "issuer": "FaraDars",
+      "date": "2025-10"
+    },
+    {
+      "name": "Google Sheets Essentials",
+      "status": "completed",
+      "issuer": "FaraDars",
+      "date": "2025-09"
+    },
+    {
       "name": "Crash Course on Python",
       "status": "completed",
-      "issuer": "Google / Coursera"
+      "issuer": "Google / Coursera",
+      "date": "2022-08"
+    },
+    {
+      "name": "HTML",
+      "status": "completed",
+      "issuer": "Sololearn"
     },
     {
       "name": "Using Python to Interact with the Operating System",
       "status": "in progress",
       "issuer": "Google / Coursera"
-    },
-    {
-      "name": "Claude 101",
-      "status": "completed",
-      "issuer": "Claude Academy"
-    },
-    {
-      "name": "Claude Code in Action",
-      "status": "completed",
-      "issuer": "Claude Academy"
-    },
-    {
-      "name": "Analyzing and Visualizing Data with Microsoft Power BI",
-      "status": "completed"
-    },
-    {
-      "name": "Google Sheets Essentials",
-      "status": "completed"
-    },
-    {
-      "name": "HTML",
-      "status": "completed"
     }
   ],
   "languages": [
@@ -260,6 +298,6 @@
   ],
   "meta": {
     "canonical": "https://usfakbari.github.io/resume.json",
-    "lastModified": "2026-12-23T04:24:03+00:00"
+    "lastModified": "2026-12-27T05:26:34+00:00"
   }
 }

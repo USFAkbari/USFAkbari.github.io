@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-27T05:21:09.394Z",
+  "updated": "2026-12-27T05:29:24.710Z",
   "entries": [
+    {
+      "id": "resume-update-2026-12-27",
+      "date": "2026-12-27",
+      "source": "resume",
+      "kind": "cv",
+      "text": "Updated my CV.",
+      "link": {
+        "label": "View CV",
+        "url": "#/cv"
+      }
+    },
     {
       "id": "resume-update-2026-12-23",
       "date": "2026-12-23",
